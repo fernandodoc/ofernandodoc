@@ -5,7 +5,7 @@
   T.brl = (v,d=0) => (v<0?'−':'') + 'R$ ' + nf(d).format(Math.abs(v));
   T.num = (v,d=2) => nf(d).format(v);
   T.pct = (v,d=2) => nf(d).format(v) + '%';
-  T.curto = (v) => { const a=Math.abs(v); return a>=1e6 ? 'R$ '+nf(1).format(v/1e6)+' mi' : a>=1e3 ? 'R$ '+nf(0).format(v/1e3)+' mil' : T.brl(v); };
+  T.curto = (v) => { const a=Math.abs(v); return a>=1e6 ? 'R$ '+nf(1).format(v/1e6)+' mi' : a>=1e4 ? 'R$ '+nf(0).format(v/1e3)+' mil' : a>=1e3 ? 'R$ '+nf(1).format(v/1e3)+' mil' : T.brl(v); };
   T.val = (id) => { const x = parseFloat(String(document.getElementById(id).value).replace(',','.')); return isFinite(x) ? x : 0; };
   T.set = (id, txt) => { const el=document.getElementById(id); if(el) el.textContent = txt; };
   T.mercado = window.MERCADO || null;
