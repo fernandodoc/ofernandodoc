@@ -27,7 +27,8 @@ def checar(url):
 
 
 def main():
-    texto = (AQUI / "cartas.js").read_text(encoding="utf-8")
+    linhas = (AQUI / "cartas.js").read_text(encoding="utf-8").splitlines()
+    texto = "\n".join(l for l in linhas if not l.lstrip().startswith("//"))
     urls = list(dict.fromkeys(re.findall(r'url:\s*"([^"]+)"', texto)))
     links = {}
     for u in urls:
