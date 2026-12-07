@@ -62,7 +62,7 @@
       const Y = y => pt + (1 - (y - y0) / ((y1 - y0) || 1)) * (H - pt - pb);
       const passo = (() => { const r = (y1 - y0) / (estreito ? 4 : 5), p = Math.pow(10, Math.floor(Math.log10(r))); return [1,2,2.5,5,10].map(m => m*p).find(m => m >= r); })();
       let g = '';
-      for(let v = Math.ceil(y0/passo)*passo; v <= y1; v += passo){
+      for(let v0 = Math.floor(y0/passo)*passo; v0 <= y1; v0 += passo){ const v = Math.abs(v0) < 1e-9 ? 0 : v0; if(v < y0 - 1e-9) continue;
         g += `<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#D9D3CC"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end">${opt.yfmt(v)}</text>`;
       }
       const nt = estreito ? 4 : 7;
