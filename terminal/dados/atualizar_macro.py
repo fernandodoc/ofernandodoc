@@ -6,7 +6,7 @@ Séries do Banco Central (SGS), últimos 10 anos, um ponto por mês (último val
 Expectativas: Focus/BCB (API Olinda, ExpectativasMercadoAnuais), mediana de todos os respondentes.
 Se algo falhar, mantém a versão anterior daquele item.
 """
-import json, sys, time, urllib.parse, urllib.request
+import json, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
@@ -33,6 +33,12 @@ def pedir(url, tentativas=4):
                                                        "Cache-Control": "no-cache", "Pragma": "no-cache"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:  # o SGS responde 404 quando a janela não tem dado
+                return []
+            if t == tentativas - 1:
+                raise
+            time.sleep(3 * (t + 1))
         except Exception:
             if t == tentativas - 1:
                 raise
