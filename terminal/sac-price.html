@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAC ou Price: qual financiamento custa menos? | Terminal Fernando Cláudio</title>
+<meta name="description" content="Compare parcelas, juros totais e saldo devedor dos sistemas SAC e Price, mês a mês, para financiamento imobiliário ou de veículos.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/sac-price.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="SAC ou Price: qual financiamento custa menos? | Terminal Fernando Cláudio">
+<meta property="og:description" content="Compare parcelas, juros totais e saldo devedor dos sistemas SAC e Price, mês a mês, para financiamento imobiliário ou de veículos.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/sac-price.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / SAC vs Price</nav>
+<section class="t-head"><div class="wrap">
+  <h1>SAC ou Price: quanto de juros você paga em cada um?</h1>
+  <p>No SAC a parcela começa maior e cai todo mês. Na Price ela é fixa, mas o saldo devedor cai mais devagar e o juro total sobe. Veja a diferença no seu caso.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Financiamento</legend>
+<div class="campo"><label for="valor">Valor financiado</label><div class="entrada"><span>R$</span><input id="valor" type="number" inputmode="decimal" step="any" value="400000" ></div><span class="ajuda">Preço do bem menos a entrada.</span></div><div class="campo"><label for="meses">Prazo</label><div class="entrada"><input id="meses" type="number" inputmode="decimal" step="1" value="360" ><span>meses</span></div><div class="atalhos"><button type="button" data-alvo="meses" data-v="120">10 anos</button><button type="button" data-alvo="meses" data-v="240">20 anos</button><button type="button" data-alvo="meses" data-v="360">30 anos</button><button type="button" data-alvo="meses" data-v="420">35 anos</button></div></div><div class="campo"><label for="taxa">Juros efetivos</label><div class="entrada"><input id="taxa" type="number" inputmode="decimal" step="any" value="11.5" ><span>% a.a.</span></div><span class="ajuda">Use a taxa do contrato ou da simulação do banco. Não é o CET.</span></div>
+  </fieldset>
+  <fieldset><legend>Antecipação opcional</legend>
+<div class="campo"><label for="extra">Amortização extra todo mês</label><div class="entrada"><span>R$</span><input id="extra" type="number" inputmode="decimal" step="any" value="0" ></div><span class="ajuda">Valor que você pagaria a mais para reduzir o prazo.</span></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot">Juros que o SAC economiza</span>
+    <div class="big" id="vBig">—</div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="scroll"><table class="tab painel" style="background:var(--papel)">
+    <thead><tr><th></th><th>SAC</th><th>Price</th></tr></thead>
+    <tbody id="cmp"></tbody>
+  </table></div>
+  <div class="painel">
+    <h2>Valor da parcela mês a mês</h2>
+    <div class="legenda"><span><i style="background:#1D6B5A"></i>SAC</span><span><i style="background:#2A2824"></i>Price</span></div>
+    <div class="fig"><svg id="g" role="img" aria-label="Gráfico da parcela mensal no SAC e na Price"></svg></div>
+  </div>
+  <details class="painel">
+    <summary style="padding:12px 16px;cursor:pointer;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em">Evolução ano a ano</summary>
+    <div class="scroll"><table class="tab">
+      <thead><tr><th>Ano</th><th>Parcela média SAC</th><th>Saldo SAC</th><th>Parcela média Price</th><th>Saldo Price</th></tr></thead>
+      <tbody id="anos"></tbody>
+    </table></div>
+  </details>
+  <p class="aviso-calc">Simulação educacional sem seguros obrigatórios (MIP e DFI), tarifas e correção pela TR, que aumentam a parcela real. Para decidir, compare o CET informado pelo banco.</p>
+</div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como a conta é feita</h2>
+    <ul>
+      <li>Taxa mensal equivalente: <code>(1 + taxa anual)^(1/12) − 1</code>.</li>
+      <li>SAC: amortização constante de <code>valor ÷ prazo</code>, mais os juros sobre o saldo do mês.</li>
+      <li>Price: parcela fixa <code>valor × i ÷ (1 − (1 + i)^−n)</code>; no início quase tudo é juro.</li>
+      <li>A amortização extra reduz o saldo e encurta o prazo nos dois sistemas.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Como escolher</h2>
+    <ul>
+      <li>O SAC custa menos em juros, mas exige mais renda no começo. Muitos bancos limitam a primeira parcela a cerca de 30% da renda bruta; confira a regra do seu.</li>
+      <li>A Price cabe melhor no orçamento inicial. Se sobrar dinheiro depois, amortizar reduz a diferença.</li>
+      <li>Antes de antecipar parcelas, compare o juro do financiamento com o que o mesmo dinheiro renderia líquido em outro lugar.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+function simular(V, n, i, extra, tipo){
+  let s = V, k = 0, juros = 0, pagas = []; const pmt = i === 0 ? V/n : V*i/(1 - Math.pow(1+i,-n)), am = V/n;
+  while(s > 0.005 && k < n){
+    k++; const j = s*i; let p = tipo === 'sac' ? am + j : pmt;
+    p = Math.min(p, s + j); s = s + j - p; juros += j;
+    const ex = Math.min(extra, s); s -= ex;
+    pagas.push({k, p, s, j});
+  }
+  return {pagas, juros, total: V + juros, meses: k};
+}
+function calcular(){
+  const V = T.val('valor'), n = Math.max(1, Math.round(T.val('meses'))), i = Math.pow(1 + T.val('taxa')/100, 1/12) - 1, ex = Math.max(0, T.val('extra'));
+  if(!V){ T.set('vBig','—'); return; }
+  const a = simular(V,n,i,ex,'sac'), b = simular(V,n,i,ex,'price');
+  const cruza = a.pagas.find((x,idx) => b.pagas[idx] && x.p <= b.pagas[idx].p);
+  T.set('vBig', T.brl(b.juros - a.juros));
+  T.set('vTxt', `No SAC a primeira parcela é ${T.brl(a.pagas[0].p - b.pagas[0].p)} maior que na Price` +
+    (cruza ? ` e fica menor a partir do mês ${cruza.k} (ano ${Math.ceil(cruza.k/12)}).` : '.'));
+  const lin = (r, x, y) => `<tr><td>${r}</td><td>${x}</td><td>${y}</td></tr>`;
+  $('cmp').innerHTML =
+    lin('Primeira parcela', T.brl(a.pagas[0].p,2), T.brl(b.pagas[0].p,2)) +
+    lin('Última parcela', T.brl(a.pagas.at(-1).p,2), T.brl(b.pagas.at(-1).p,2)) +
+    lin('Juros totais', T.brl(a.juros), T.brl(b.juros)) +
+    lin('Total pago', T.brl(a.total + 0), T.brl(b.total)) +
+    lin('Prazo efetivo', a.meses + ' meses', b.meses + ' meses') +
+    lin('Renda bruta de referência (30%)', T.brl(a.pagas[0].p/0.3), T.brl(b.pagas[0].p/0.3));
+  const passo = Math.max(1, Math.floor(n/180));
+  const pts = r => r.pagas.filter((x,idx) => idx % passo === 0 || idx === r.pagas.length-1).map(x => [x.k, x.p]);
+  T.grafico($('g'), [{pts: pts(b), cor:'#2A2824'}, {pts: pts(a), cor:'#1D6B5A'}],
+    {xfmt: v => 'ano ' + Math.max(1, Math.ceil(v/12)), yfmt: T.curto});
+  const anos = Math.ceil(Math.max(a.meses, b.meses)/12); let rows = '';
+  for(let y=1; y<=anos; y++){
+    const ga = a.pagas.filter(x => Math.ceil(x.k/12) === y), gb = b.pagas.filter(x => Math.ceil(x.k/12) === y);
+    const med = g => g.length ? T.brl(g.reduce((t,x)=>t+x.p,0)/g.length) : '—', sal = g => g.length ? T.brl(g.at(-1).s) : '—';
+    rows += `<tr><td>${y}</td><td>${med(ga)}</td><td>${sal(ga)}</td><td>${med(gb)}</td><td>${sal(gb)}</td></tr>`;
+  }
+  $('anos').innerHTML = rows;
+}
+T.memoria('sac-price', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>
