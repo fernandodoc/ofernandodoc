@@ -64,8 +64,8 @@
 <section class="secao"><div class="wrap">
   <header><h2>Fontes</h2><p id="contagem">Os links abrem a página oficial de cada fonte, em nova aba.</p></header>
   <div class="filtros" role="group" aria-label="Filtrar fontes">
-    <button type="button" data-cat="" aria-pressed="true">Todas</button>
-    <button type="button" data-cat="oficial" aria-pressed="false">Oficiais Brasil</button>
+    <button type="button" data-cat="" aria-pressed="false">Todas</button>
+    <button type="button" data-cat="oficial" aria-pressed="true">Oficiais Brasil</button>
     <button type="button" data-cat="exterior" aria-pressed="false">Oficiais exterior</button>
     <button type="button" data-cat="dados" aria-pressed="false">Dados de empresas e fundos</button>
     <button type="button" data-cat="noticias" aria-pressed="false">Notícias</button>
@@ -168,7 +168,7 @@ if(notas.length){
   $('listaNotas').innerHTML = notas.map(n => `<li><${n.url ? `a href="${esc(n.url)}" target="_blank" rel="noopener nofollow"` : 'div class="item"'}><strong>${esc(n.titulo)}</strong><p>${esc(n.texto)}<small>${dCurta(n.data)}</small></p><span class="st">${n.url ? 'Fonte ↗' : 'Nota'}</span></${n.url ? 'a' : 'div'}></li>`).join('');
 }
 // fontes
-let cat = '';
+let cat = 'oficial';
 function desenhar(){
   const q = norm($('busca').value.trim());
   const vis = SA.fontes.filter(f => (!cat || f.categoria === cat) && (!q || norm(f.nome + ' ' + f.sobre).includes(q)));

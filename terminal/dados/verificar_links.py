@@ -3,10 +3,11 @@
 Lê terminal/dados/cartas.js e sala.js, abre cada URL e grava links-status.js/.json com:
   ok          -> respondeu 2xx/3xx
   bloqueado   -> o site recusou o robô (401, 403, 429, 5xx); o link pode estar bom
-  quebrado    -> 404/410 ou o domínio não respondeu
+  quebrado    -> 404/410 ou o domínio não existe mais (DNS)
+  (timeout e conexão recusada contam como bloqueado: muitos sites barram robôs)
 Nunca falha o workflow: só registra.
 """
-import json, re, ssl, urllib.request, urllib.error
+import json, re, socket, ssl, urllib.request, urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -23,7 +24,9 @@ def checar(url):
         sit = "quebrado" if e.code in (404, 410) else "bloqueado"
         return {"situacao": sit, "http": e.code, "final": url}
     except Exception as e:  # DNS, TLS, timeout
-        return {"situacao": "quebrado", "http": None, "final": url, "erro": type(e).__name__}
+        motivo = getattr(e, "reason", e)
+        sit = "quebrado" if isinstance(motivo, socket.gaierror) else "bloqueado"
+        return {"situacao": sit, "http": None, "final": url, "erro": type(motivo).__name__}
 
 
 def main():
