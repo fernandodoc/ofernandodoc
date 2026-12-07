@@ -57,7 +57,7 @@
       const W = svg.clientWidth, H = svg.clientHeight; if(!W || !H) return;
       const estreito = W < 520, pl = estreito ? 52 : 70, pr = 12, pt = 12, pb = 28;
       const xs = series.flatMap(s => s.pts.map(p => p[0])), ys = series.flatMap(s => s.pts.map(p => p[1]));
-      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(0, ...ys), y1 = Math.max(...ys) * 1.06 || 1;
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = opt.semZero ? Math.floor(Math.min(...ys) - 1) : Math.min(0, ...ys), y1 = (opt.semZero ? Math.max(...ys) + 1 : Math.max(...ys) * 1.06) || 1;
       const X = x => pl + (x - x0) / ((x1 - x0) || 1) * (W - pl - pr);
       const Y = y => pt + (1 - (y - y0) / ((y1 - y0) || 1)) * (H - pt - pb);
       const passo = (() => { const r = (y1 - y0) / (estreito ? 4 : 5), p = Math.pow(10, Math.floor(Math.log10(r))); return [1,2,2.5,5,10].map(m => m*p).find(m => m >= r); })();

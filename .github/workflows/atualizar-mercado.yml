@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add terminal/dados/mercado.js terminal/dados/mercado.json terminal/dados/indices.js terminal/dados/indices.json terminal/dados/macro.js terminal/dados/macro.json terminal/dados/titulos.js terminal/dados/titulos.json
+          git add terminal/dados/*.js terminal/dados/*.json
           git diff --cached --quiet || (git commit -m "Terminal: atualiza dados de mercado e índices" && git push)
