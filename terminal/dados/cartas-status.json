@@ -1,22 +1,15 @@
 {
  "verificado_em": "2026-12-07",
  "links": {
-  "https://...": {
-   "situacao": "quebrado",
-   "http": null,
-   "final": "https://...",
-   "erro": "UnicodeError"
-  },
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
    "http": 200,
    "final": "https://www.kinea.com.br/blog/categoria/carta-do-gestor/"
   },
-  "https://www.guepardoinvest.com.br/cartas-da-gestora/": {
-   "situacao": "quebrado",
-   "http": null,
-   "final": "https://www.guepardoinvest.com.br/cartas-da-gestora/",
-   "erro": "RemoteDisconnected"
+  "https://acionista.com.br/author/guepardo/": {
+   "situacao": "bloqueado",
+   "http": 403,
+   "final": "https://acionista.com.br/author/guepardo/"
   },
   "https://armorcapital.com.br/carta-do-gestor/": {
    "situacao": "ok",
@@ -38,10 +31,10 @@
    "http": 200,
    "final": "https://www.vinlandcap.com/midia-e-imprensa"
   },
-  "https://www.arxinvestimentos.com.br/pt/communication.html": {
+  "https://www.arxinvestimentos.com.br/": {
    "situacao": "quebrado",
    "http": null,
-   "final": "https://www.arxinvestimentos.com.br/pt/communication.html",
+   "final": "https://www.arxinvestimentos.com.br/",
    "erro": "URLError"
   },
   "https://www.alaska-asset.com.br/cartas/": {
@@ -69,10 +62,10 @@
    "http": 200,
    "final": "https://www.kapitalo.com.br/cartas-do-gestor"
   },
-  "https://www.gaveainvest.com.br/multimercados-macro-global/": {
+  "https://www.gaveainvest.com.br/": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.gaveainvest.com.br/quem-somos/"
+   "final": "https://www.gaveainvest.com.br/"
   },
   "https://adamcapital.com.br/documentos/relatorios-e-call/": {
    "situacao": "ok",
@@ -84,7 +77,7 @@
    "http": 200,
    "final": "https://legacycapital.com.br/cartas-e-calls-mensais/"
   },
-  "https://www.vincipartners.com/": {
+  "https://www.vincicompass.com/": {
    "situacao": "ok",
    "http": 200,
    "final": "https://www.vincicompass.com/"
@@ -114,7 +107,7 @@
    "http": 403,
    "final": "https://www.itauassetmanagement.com.br/"
   },
-  "https://www.bradescoasset.com.br/": {
+  "https://bradescoasset.com.br/": {
    "situacao": "ok",
    "http": 200,
    "final": "https://bradescoasset.com.br/"
@@ -144,7 +137,7 @@
    "http": 200,
    "final": "https://www.sicredi.com.br/site/asset/"
   },
-  "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/weekly-commentary": {
+  "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary": {
    "situacao": "ok",
    "http": 200,
    "final": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary"
