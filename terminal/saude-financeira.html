@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de saúde financeira | Terminal Fernando Cláudio</title>
+<meta name="description" content="Avalie em cinco minutos sua poupança, reserva de emergência, endividamento, proteção e independência financeira, com nota de 0 a 100 e próximos passos.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/saude-financeira.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Diagnóstico de saúde financeira | Terminal Fernando Cláudio">
+<meta property="og:description" content="Avalie em cinco minutos sua poupança, reserva de emergência, endividamento, proteção e independência financeira, com nota de 0 a 100 e próximos passos.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/saude-financeira.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Saúde financeira</nav>
+<section class="t-head"><div class="wrap">
+  <h1>Como está a sua saúde financeira?</h1>
+  <p>Cinco indicadores, cada um valendo até 20 pontos: quanto você poupa, quanto tempo a reserva aguenta, quanto da renda vai para dívidas, se a família está protegida e quanto falta para a independência.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Todo mês</legend>
+<div class="campo"><label for="renda">Renda líquida da família</label><div class="entrada"><span>R$</span><input id="renda" type="number" inputmode="decimal" step="any" value="20000" ></div><span class="ajuda">Depois de impostos e INSS.</span></div><div class="campo"><label for="gastos">Despesas totais</label><div class="entrada"><span>R$</span><input id="gastos" type="number" inputmode="decimal" step="any" value="14000" ></div><span class="ajuda">Inclua as parcelas de dívidas.</span></div><div class="campo"><label for="parcelas">Das despesas, parcelas de dívidas</label><div class="entrada"><span>R$</span><input id="parcelas" type="number" inputmode="decimal" step="any" value="3000" ></div><span class="ajuda">Financiamentos, empréstimos, consórcio, cartão parcelado.</span></div><div class="campo"><label for="passiva">Renda que vem do patrimônio</label><div class="entrada"><span>R$</span><input id="passiva" type="number" inputmode="decimal" step="any" value="0" ></div><span class="ajuda">Aluguéis, juros e dividendos recebidos.</span></div>
+  </fieldset>
+  <fieldset><legend>Patrimônio</legend>
+<div class="campo"><label for="reserva">Reserva com resgate imediato</label><div class="entrada"><span>R$</span><input id="reserva" type="number" inputmode="decimal" step="any" value="40000" ></div><span class="ajuda">Conta remunerada, Tesouro Selic, CDB com liquidez diária.</span></div><div class="campo"><label for="invest">Total investido (inclui a reserva)</label><div class="entrada"><span>R$</span><input id="invest" type="number" inputmode="decimal" step="any" value="250000" ></div></div><div class="campo"><label for="perfil">Sua renda é</label><div class="entrada"><select id="perfil"><option value="6">Estável: CLT ou servidor público</option><option value="12">Variável: autônomo ou empresário</option></select></div><span class="ajuda">Define a reserva-alvo: 6 ou 12 meses de despesas.</span></div>
+  </fieldset>
+  <fieldset><legend>Proteção</legend>
+<div class="campo"><label for="dep">Alguém depende da sua renda?</label><div class="entrada"><select id="dep"><option value="1">Sim</option><option value="0">Não</option></select></div></div><div class="campo"><label for="seguro">Capital do seu seguro de vida</label><div class="entrada"><span>R$</span><input id="seguro" type="number" inputmode="decimal" step="any" value="0" ></div></div><div class="campo"><label for="saude">Família tem plano de saúde?</label><div class="entrada"><select id="saude"><option value="1">Sim</option><option value="0">Não</option></select></div></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot">Sua nota</span>
+    <div class="big"><span id="vNota">—</span><span style="font-size:.45em;color:#CFC9C1"> / 100</span></div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="painel">
+    <h2>Os cinco indicadores</h2>
+    <ul class="pilares" id="pilares"></ul>
+  </div>
+  <div class="painel">
+    <h2>Por onde começar</h2>
+    <ol class="passos" id="passos"></ol>
+  </div>
+  <p class="aviso-calc">Diagnóstico educacional com referências de mercado, não regras. Não substitui uma análise do seu caso, que considera imposto, sucessão, previdência e objetivos.</p>
+</div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como a nota é calculada</h2>
+    <ul>
+      <li><b>Poupança:</b> <code>(renda − despesas) ÷ renda</code>. Nota cheia a partir de 20%.</li>
+      <li><b>Reserva:</b> meses de despesas cobertos pela reserva. Nota cheia em 6 meses para renda estável e 12 para renda variável.</li>
+      <li><b>Endividamento:</b> parcelas ÷ renda. Nota cheia até 10%, zero a partir de 40%.</li>
+      <li><b>Proteção:</b> 14 pontos para o seguro de vida, comparado a 5 anos de despesas menos o que já está investido; 6 pontos para o plano de saúde. Sem dependentes, o seguro não pesa.</li>
+      <li><b>Independência:</b> anos de despesas já investidos. Nota cheia em 25 anos, o equivalente a retirar 4% do patrimônio por ano.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Sobre as referências</h2>
+    <ul>
+      <li>As faixas são pontos de partida usados em planejamento financeiro, não normas. Cada família tem uma realidade.</li>
+      <li>A referência de 25 anos vem de estudos com dados dos Estados Unidos. No Brasil, juros e inflação diferentes mudam essa conta. Use a <a href="aposentadoria.html">calculadora de aposentadoria</a> para o seu caso.</li>
+      <li>Imóvel em que você mora e carro não entram como investimento: não geram renda e não pagam despesas.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const lim = (x) => Math.max(0, Math.min(1, x));
+function calcular(){
+  const renda = T.val('renda'), gastos = T.val('gastos'), parc = T.val('parcelas'), passiva = T.val('passiva');
+  const reserva = T.val('reserva'), invest = Math.max(T.val('invest'), reserva), meta = +$('perfil').value;
+  const dep = $('dep').value === '1', seguro = T.val('seguro'), plano = $('saude').value === '1';
+  if(!renda || !gastos){ T.set('vNota','—'); T.set('vTxt','Informe renda e despesas.'); return; }
+  const poup = (renda - gastos)/renda, meses = reserva/gastos, comp = parc/renda;
+  const precisa = Math.max(0, gastos*12*5 - invest), cob = dep ? (precisa ? seguro/precisa : 1) : 1;
+  const anos = invest/(gastos*12), cobPassiva = passiva/gastos;
+  const P = [
+    {n:'Poupança', s: lim(poup/.20)*20, v: T.pct(poup*100,0) + ' da renda',
+     d: poup < 0 ? `Você gasta ${T.brl(gastos-renda)} a mais do que ganha por mês.` : `Sobram ${T.brl(renda-gastos)} por mês.`},
+    {n:'Reserva', s: lim(meses/meta)*20, v: T.num(meses,1) + ' meses',
+     d: meses >= meta ? `Cobre a meta de ${meta} meses.` : `Faltam ${T.brl((meta-meses)*gastos)} para ${meta} meses de despesas.`},
+    {n:'Endividamento', s: lim((.40-comp)/.30)*20, v: T.pct(comp*100,0) + ' da renda',
+     d: comp <= .15 ? 'Parcelas em nível confortável.' : comp <= .30 ? 'Parcelas pesam, mas cabem.' : 'Mais de 30% da renda vai para dívidas.'},
+    {n:'Proteção', s: lim(cob)*14 + (plano ? 6 : 0), v: dep ? T.pct(lim(cob)*100,0) + ' coberto' : 'sem dependentes',
+     d: (dep && cob < 1 ? `Seus dependentes precisariam de cerca de ${T.brl(precisa)} além do que já está investido. ` : '') + (plano ? '' : 'Sem plano de saúde, uma internação pode consumir a reserva.')},
+    {n:'Independência', s: lim(anos/25)*20, v: T.num(anos,1) + ' anos de despesas',
+     d: `A renda do patrimônio cobre ${T.pct(lim(cobPassiva)*100,0)} das despesas de hoje.`}
+  ];
+  const nota = Math.round(P.reduce((t,p) => t + p.s, 0));
+  const classe = p => p.s >= 16 ? '' : p.s >= 8 ? 'atencao' : 'critico';
+  const selo = p => p.s >= 16 ? 'Saudável' : p.s >= 8 ? 'Atenção' : 'Crítico';
+  $('pilares').innerHTML = P.map(p => `<li class="pilar ${classe(p)}"><strong>${p.n}</strong><span class="regua"><i style="width:${(p.s/20*100).toFixed(0)}%"></i></span><span class="selo">${selo(p)} · ${Math.round(p.s)}/20</span><small>${p.v}. ${p.d}</small></li>`).join('');
+  T.set('vNota', nota);
+  T.set('vTxt', nota >= 80 ? 'Base sólida. O próximo ganho costuma vir de eficiência tributária e da estratégia de investimento.' :
+                nota >= 50 ? 'Há uma base, com pontos que merecem ajuste antes de buscar rentabilidade.' :
+                             'O foco agora é estrutura: caixa, dívidas e proteção vêm antes de investir melhor.');
+  // próximos passos na ordem de prioridade do planejamento
+  const passos = [];
+  if(poup < 0) passos.push('Feche o mês no azul: liste as despesas e corte até que a renda cubra tudo.');
+  if(comp > .30) passos.push('Renegocie ou quite primeiro as dívidas de juros mais altos, como cartão e cheque especial.');
+  if(meses < 3) passos.push(`Monte uma reserva de pelo menos 3 meses (${T.brl(3*gastos)}) antes de investir em prazos longos.`);
+  else if(meses < meta) passos.push(`Complete a reserva até ${meta} meses de despesas.`);
+  if(!plano) passos.push('Avalie um plano de saúde ou uma reserva específica para saúde.');
+  if(dep && cob < 1) passos.push('Compare o capital do seguro de vida com o que seus dependentes precisariam.');
+  if(poup >= 0 && poup < .20) passos.push('Automatize um aporte mensal logo que a renda cair na conta, mirando 20% da renda.');
+  if(anos < 25 && passos.length < 3) passos.push('Defina idade e renda-alvo para a independência e acompanhe o plano uma vez por ano.');
+  if(!passos.length) passos.push('Revise a eficiência tributária da carteira e o planejamento sucessório.');
+  $('passos').innerHTML = passos.slice(0,4).map(t => `<li>${t}</li>`).join('');
+}
+T.memoria('saude', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>
