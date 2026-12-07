@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprar à vista ou parcelado? | Terminal Fernando Cláudio</title>
+<meta name="description" content="Descubra se o desconto à vista vale mais que deixar o dinheiro rendendo até a última parcela, com IR e juros embutidos no parcelamento.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/a-vista-ou-parcelado.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Comprar à vista ou parcelado? | Terminal Fernando Cláudio">
+<meta property="og:description" content="Descubra se o desconto à vista vale mais que deixar o dinheiro rendendo até a última parcela, com IR e juros embutidos no parcelamento.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/a-vista-ou-parcelado.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / À vista ou parcelado</nav>
+<section class="t-head"><div class="wrap">
+  <h1>Pagar à vista ou parcelar?</h1>
+  <p>Parcelar só compensa se o dinheiro que fica aplicado render mais do que o desconto que você deixou de ganhar. A conta abaixo traz cada parcela para valores de hoje, já descontado o imposto sobre o rendimento.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Oferta da loja</legend>
+<div class="campo"><label for="preco">Preço cheio (soma das parcelas)</label><div class="entrada"><span>R$</span><input id="preco" type="number" inputmode="decimal" step="any" value="6000" ></div></div><div class="campo"><label for="desc">Desconto para pagar à vista</label><div class="entrada"><input id="desc" type="number" inputmode="decimal" step="any" value="8" ><span>%</span></div><div class="atalhos"><button type="button" data-alvo="desc" data-v="3">3%</button><button type="button" data-alvo="desc" data-v="5">5%</button><button type="button" data-alvo="desc" data-v="10">10%</button><button type="button" data-alvo="desc" data-v="15">15%</button></div></div><div class="campo"><label for="n">Número de parcelas</label><div class="entrada"><input id="n" type="number" inputmode="decimal" step="1" value="10" ><span>vezes</span></div><div class="atalhos"><button type="button" data-alvo="n" data-v="3">3x</button><button type="button" data-alvo="n" data-v="6">6x</button><button type="button" data-alvo="n" data-v="10">10x</button><button type="button" data-alvo="n" data-v="12">12x</button></div></div>
+  <div class="campo"><label for="ato">Primeira parcela</label><div class="entrada"><select id="ato"><option value="0">Daqui a 30 dias</option><option value="1">No ato da compra</option></select></div></div>
+  </fieldset>
+  <fieldset><legend>Onde o dinheiro fica enquanto isso</legend>
+<div class="campo"><label for="cdi">CDI</label><div class="entrada"><input id="cdi" type="number" inputmode="decimal" step="any" value="" data-mercado="cdi"><span>% a.a.</span></div><span class="ajuda">Começa pelo CDI de referência do dia.</span></div><div class="campo"><label for="pct">Sua aplicação rende</label><div class="entrada"><input id="pct" type="number" inputmode="decimal" step="any" value="100" ><span>% do CDI</span></div><span class="ajuda">Use o que você tem de fato com liquidez diária: conta remunerada, Tesouro Selic, CDB.</span><div class="atalhos"><button type="button" data-alvo="pct" data-v="80">80%</button><button type="button" data-alvo="pct" data-v="100">100%</button><button type="button" data-alvo="pct" data-v="110">110%</button></div></div>
+  <div class="campo"><label for="trib">Imposto sobre o rendimento</label><div class="entrada"><select id="trib"><option value="1">Tabela regressiva (CDB, Tesouro)</option><option value="0">Isento</option></select></div></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot">Com essas condições</span>
+    <div class="big" id="vBig">—</div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="rot">Preço à vista</span><b id="kVista">—</b><small id="kVistaS"></small></div>
+    <div class="kpi"><span class="rot">Parcelas em valores de hoje</span><b id="kVp">—</b><small id="kVpS"></small></div>
+    <div class="kpi"><span class="rot">Juro embutido no parcelado</span><b id="kJuro">—</b><small id="kJuroS"></small></div>
+    <div class="kpi"><span class="rot">Desconto que empata</span><b id="kEmp">—</b><small>acima disso, pague à vista</small></div>
+  </div>
+  <div class="painel">
+    <h2>Cada parcela trazida para hoje</h2>
+    <div class="scroll"><table class="tab">
+      <thead><tr><th>Parcela</th><th>Vence em</th><th>Valor</th><th>IR do período</th><th>Vale hoje</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+  <p class="aviso-calc">Simulação educacional com CDI constante. Não inclui IOF nos primeiros 30 dias, tarifas, nem o risco de gastar o dinheiro que ficou aplicado. Juros no cartão de crédito em caso de atraso costumam ser muito maiores que qualquer rendimento.</p>
+</div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como a conta é feita</h2>
+    <ul>
+      <li>Cada parcela é descontada pelo rendimento líquido da sua aplicação até o vencimento: <code>valor ÷ (1 + rendimento × (1 − IR))</code>.</li>
+      <li>O IR segue a tabela regressiva pelo prazo de cada parcela: 22,5% até 180 dias, 20% até 360 dias (Lei nº 11.033/2004).</li>
+      <li>Juro embutido: a taxa mensal que iguala as parcelas ao preço à vista. É o custo do “sem juros” que a loja não mostra.</li>
+      <li>Desconto que empata: <code>1 − valor de hoje das parcelas ÷ preço cheio</code>.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Antes de decidir</h2>
+    <ul>
+      <li>Parcelar só ganha se o dinheiro ficar aplicado de verdade até cada vencimento. Se ele vira consumo, o ganho some.</li>
+      <li>Pagar à vista com reserva de emergência só faz sentido se a reserva continuar suficiente depois.</li>
+      <li>Pergunte o preço à vista mesmo quando a loja anuncia “sem juros”: o desconto é a taxa que você está deixando na mesa.</li>
+      <li>Pontos e cashback do cartão entram na conta: some o percentual ao desconto do lado que recebe o benefício.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const aliq = d => d <= 180 ? .225 : d <= 360 ? .20 : d <= 720 ? .175 : .15;
+function calcular(){
+  const preco = T.val('preco'), desc = T.val('desc')/100, n = Math.max(1, Math.round(T.val('n'))), ato = $('ato').value === '1';
+  const cdi = T.val('cdi')/100, pct = T.val('pct')/100, trib = $('trib').value === '1';
+  if(!preco){ T.set('vBig','—'); return; }
+  const vista = preco*(1-desc), p = preco/n, fd = Math.pow(1+cdi,1/252) - 1;
+  let vp = 0, rows = '';
+  for(let k=1; k<=n; k++){
+    const dias = (ato ? k-1 : k)*30, du = Math.round(dias*252/365);
+    const ganho = Math.pow(1 + fd*pct, du) - 1, a = (trib && dias > 0) ? aliq(dias) : 0;
+    const v = p/(1 + ganho*(1-a)); vp += v;
+    rows += `<tr><td>${k}ª</td><td>${dias === 0 ? 'no ato' : dias + ' dias'}</td><td>${T.brl(p,2)}</td><td>${a ? T.pct(a*100,1) : '—'}</td><td>${T.brl(v,2)}</td></tr>`;
+  }
+  $('tb').innerHTML = rows;
+  // juro mensal embutido: taxa i tal que soma de p/(1+i)^t = vista
+  const pv = i => { let s = 0; for(let k=1;k<=n;k++){ const t = ato ? k-1 : k; s += p/Math.pow(1+i,t); } return s; };
+  let lo = 0, hi = 1; for(let k=0;k<80;k++){ const m=(lo+hi)/2; pv(m) > vista ? lo=m : hi=m; }
+  const im = desc > 0 ? (lo+hi)/2 : 0, ia = Math.pow(1+im,12) - 1;
+  const emp = 1 - vp/preco, dif = vista - vp;
+  const quem = Math.abs(dif) < 1 ? 'Empate' : dif > 0 ? 'Parcelar compensa' : 'À vista compensa';
+  T.set('vBig', quem);
+  T.set('vTxt', Math.abs(dif) < 1 ? 'As duas formas custam praticamente o mesmo em valores de hoje.' :
+    dif > 0 ? `Deixando o dinheiro aplicado, você economiza ${T.brl(dif)} em valores de hoje. O desconto de ${T.pct(desc*100,1)} é menor que os ${T.pct(emp*100,1)} que o rendimento entrega.`
+            : `O desconto vale ${T.brl(-dif)} a mais do que o rendimento até a última parcela. Parcelar sai mais caro, mesmo “sem juros”.`);
+  T.set('kVista', T.brl(vista)); T.set('kVistaS', `${T.pct(desc*100,1)} de desconto sobre ${T.brl(preco)}`);
+  T.set('kVp', T.brl(vp)); T.set('kVpS', `${n} × ${T.brl(p,2)}, descontadas pelo rendimento líquido`);
+  T.set('kJuro', desc > 0 ? T.pct(im*100) + ' a.m.' : 'zero'); T.set('kJuroS', desc > 0 ? `${T.pct(ia*100,1)} ao ano` : 'sem desconto à vista, não há juro escondido');
+  T.set('kEmp', T.pct(emp*100,1));
+}
+T.memoria('a-vista', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>
