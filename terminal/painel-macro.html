@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel macroeconômico: Selic, inflação, dólar e Focus | Terminal Fernando Cláudio</title>
+<meta name="description" content="Selic, IPCA, dólar, desemprego, dívida pública, atividade e expectativas do Focus, com dados oficiais do Banco Central atualizados todo dia útil.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/painel-macro.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Painel macroeconômico: Selic, inflação, dólar e Focus | Terminal Fernando Cláudio">
+<meta property="og:description" content="Selic, IPCA, dólar, desemprego, dívida pública, atividade e expectativas do Focus, com dados oficiais do Banco Central atualizados todo dia útil.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/painel-macro.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Painel macroeconômico</nav>
+<section class="t-head"><div class="wrap">
+  <span class="carimbo mono">Painel macroeconômico · dados oficiais</span>
+  <h1 id="titulo">Juros, inflação e atividade em um só lugar</h1>
+  <p id="sub">Os números que movem a renda fixa, o câmbio e o planejamento das famílias, com a fonte de cada um e o que o mercado espera para os próximos anos.</p>
+</div></section>
+<section class="calc"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+  <div class="kpis kpis3" id="cards"></div>
+  <div class="painel">
+    <h2>Selic, inflação e juro real nos últimos 10 anos</h2>
+    <div class="legenda"><span><i style="background:#2A2824"></i>Selic meta</span><span><i style="background:#B08A2E"></i>IPCA 12 meses</span><span><i style="background:#1D6B5A"></i>Juro real (Selic descontada a inflação passada)</span></div>
+    <div class="fig"><svg id="g" role="img" aria-label="Gráfico da Selic, do IPCA em 12 meses e do juro real"></svg></div>
+  </div>
+  <div class="painel">
+    <h2 id="focusT">O que o mercado espera (Boletim Focus)</h2>
+    <div class="scroll"><table class="tab"><thead id="fh"></thead><tbody id="fb"></tbody></table></div>
+    <p class="nota" style="font-size:13px;color:var(--tinta-2);padding:10px 16px;margin:0">Mediana das projeções de instituições financeiras coletadas pelo Banco Central. É expectativa, não previsão garantida.</p>
+  </div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como ler o painel</h2>
+    <ul>
+      <li><b>Juro real</b> é a Selic descontada a inflação dos últimos 12 meses: <code>(1 + Selic) ÷ (1 + IPCA) − 1</code>. Quanto maior, mais a renda fixa paga acima da inflação e mais caro fica o crédito.</li>
+      <li><b>IBC-Br</b> é o indicador mensal do Banco Central que antecipa o PIB. Mostramos a variação contra o mesmo mês do ano anterior.</li>
+      <li><b>Dívida bruta</b> em relação ao PIB mede o tamanho do endividamento do governo. Ela pesa sobre os juros de longo prazo.</li>
+      <li>A seta de cada indicador compara o último dado com o de 12 meses antes.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Fontes</h2>
+    <ul class="fonte">
+      <li>Banco Central do Brasil, SGS: séries 432 (Selic meta), 13522 (IPCA 12 meses), 1 (dólar PTAX venda), 24369 (taxa de desocupação, PNAD Contínua/IBGE), 13762 (dívida bruta do governo geral) e 24364 (IBC-Br dessazonalizado).</li>
+      <li>Banco Central do Brasil, Sistema de Expectativas de Mercado (Focus), mediana de todos os respondentes.</li>
+      <li id="atual">Atualização automática todo dia útil.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/macro.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const M = window.MACRO;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mesTxt = m => { const [a,b] = m.split('-'); return b + '/' + a; };
+function spark(pts){
+  const ys = pts.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys), W = 200, H = 40;
+  const d = ys.map((y,i) => (i?'L':'M') + (i/(ys.length-1)*W).toFixed(1) + ' ' + (H - 2 - (y-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:40px;display:block;margin-top:8px" aria-hidden="true"><path d="${d}" fill="none" stroke="#1D6B5A" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function render(){
+  if(!M || !M.series){ $('cards').innerHTML = '<p class="kpi">Os dados ainda não foram carregados.</p>'; return; }
+  const S = M.series, cards = [];
+  const card = (k, fmt, rotDelta) => {
+    const s = S[k]; if(!s) return;
+    const pts = s.pontos; if(pts.length < 2) return;
+    const ult = pts[pts.length-1], ant = pts[Math.max(0, pts.length-13)], dv = ult[1] - ant[1];
+    const seta = Math.abs(dv) < 1e-9 ? '→' : dv > 0 ? '↑' : '↓';
+    cards.push(`<div class="kpi"><span class="rot">${esc(s.nome)}${k === '_ib' ? ': variação anual' : ''}</span><b>${fmt(ult[1])}</b><small>${seta} ${rotDelta(dv)} em 12 meses · dado de ${mesTxt(ult[0])} · ${esc(s.fonte)}</small>${spark(pts.slice(-60))}</div>`);
+  };
+  const pp = v => (v>0?'+':'') + T.num(v,2) + ' p.p.';
+  card('selic', v => T.pct(v), pp);
+  card('ipca', v => T.pct(v), pp);
+  card('dolar', v => 'R$ ' + T.num(v,2), v => (v>0?'+':'−') + 'R$ ' + T.num(Math.abs(v),2));
+  card('desemprego', v => T.pct(v,1), pp);
+  card('divida', v => T.pct(v,1), pp);
+  // IBC-Br: transforma o índice em variação contra o mesmo mês do ano anterior
+  if(S.ibcbr){ const p = S.ibcbr.pontos, yoy = p.slice(12).map((x,i) => [x[0], (x[1]/p[i][1]-1)*100]);
+    S._ib = {...S.ibcbr, pontos: yoy}; card('_ib', v => (v>0?'+':'') + T.pct(v,1), pp); }
+  $('cards').innerHTML = cards.join('');
+
+  // título com a leitura do momento
+  const sel = S.selic && S.selic.pontos.at(-1)[1], ip = S.ipca && S.ipca.pontos.at(-1)[1];
+  if(sel != null && ip != null){
+    const real = ((1+sel/100)/(1+ip/100)-1)*100;
+    $('titulo').textContent = `Juro real de ${T.pct(real,1)} ao ano: Selic em ${T.pct(sel)} e inflação de ${T.pct(ip)} em 12 meses`;
+  }
+  // gráfico Selic x IPCA x juro real
+  if(S.selic && S.ipca){
+    const ipm = Object.fromEntries(S.ipca.pontos), x = m => { const [a,b] = m.split('-').map(Number); return a + (b-1)/12; };
+    const comuns = S.selic.pontos.filter(p => ipm[p[0]] != null);
+    T.grafico($('g'), [
+      {pts: comuns.map(p => [x(p[0]), p[1]]), cor:'#2A2824'},
+      {pts: comuns.map(p => [x(p[0]), ipm[p[0]]]), cor:'#B08A2E'},
+      {pts: comuns.map(p => [x(p[0]), ((1+p[1]/100)/(1+ipm[p[0]]/100)-1)*100]), cor:'#1D6B5A', w:3}
+    ], {xfmt: v => String(Math.floor(v + 1e-6)), yfmt: v => T.num(v,0) + '%'});
+  }
+  // Focus
+  const F = M.focus;
+  if(F){
+    const [d1] = F.data.split('T'); const [a,b,c] = d1.split('-');
+    $('focusT').textContent = `O que o mercado espera (Boletim Focus de ${c}/${b}/${a})`;
+    $('fh').innerHTML = `<tr><th>Indicador</th>${F.anos.map(y => `<th>${esc(y)}</th>`).join('')}</tr>`;
+    $('fb').innerHTML = F.linhas.map(l => `<tr><td>${esc(l.indicador)}</td>${F.anos.map(y => `<td>${l.anos[y] == null ? '—' : T.num(+l.anos[y],2)}</td>`).join('')}</tr>`).join('');
+  }
+  T.set('atual', `Atualização automática todo dia útil. Última atualização: ${M.atualizado_em.split('-').reverse().join('/')}.`);
+}
+render();
+
+}
+</script>
+</body>
+</html>
