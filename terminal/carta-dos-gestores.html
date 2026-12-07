@@ -108,14 +108,14 @@
   </div>
 </footer>
 <script src="dados/cartas.js"></script>
-<script src="dados/cartas-status.js"></script>
+<script src="dados/links-status.js"></script>
 <script src="dados/mercado.js"></script>
 <script src="terminal.js"></script>
 <script>
 {
 
 const $ = id => document.getElementById(id);
-const C = window.CARTAS || {gestoras: [], destaques: []}, S = (window.CARTAS_STATUS || {}).links || {};
+const C = window.CARTAS || {gestoras: [], destaques: []}, S = (window.LINKS_STATUS || {}).links || {};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dom = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return ''; } };
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -146,7 +146,7 @@ document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('cl
 }));
 $('busca').addEventListener('input', desenhar);
 T.set('carimbo', `Carta dos gestores · ${C.gestoras.length} gestoras`);
-const v = (window.CARTAS_STATUS || {}).verificado_em;
+const v = (window.LINKS_STATUS || {}).verificado_em;
 if(v) T.set('atual', `Links conferidos automaticamente em ${v.split('-').reverse().join('/')}. Lista revisada em ${String(C.atualizado_em).split('-').reverse().join('/')}.`);
 desenhar();
 
