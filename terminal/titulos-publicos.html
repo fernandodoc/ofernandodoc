@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Títulos públicos: taxas do Tesouro Direto e simulador | Terminal Fernando Cláudio</title>
+<meta name="description" content="Taxas e preços do Tesouro Direto do dia, curva de juros dos títulos prefixados e IPCA+ e simulador de rendimento líquido até o vencimento.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/titulos-publicos.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Títulos públicos: taxas do Tesouro Direto e simulador | Terminal Fernando Cláudio">
+<meta property="og:description" content="Taxas e preços do Tesouro Direto do dia, curva de juros dos títulos prefixados e IPCA+ e simulador de rendimento líquido até o vencimento.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/titulos-publicos.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Títulos públicos</nav>
+<section class="t-head"><div class="wrap">
+  <span class="carimbo mono" id="carimbo">Tesouro Direto · taxas do dia</span>
+  <h1 id="titulo">Quanto os títulos do Tesouro pagam hoje</h1>
+  <p>Taxas e preços divulgados pelo Tesouro Nacional, a curva que eles formam e um simulador do valor líquido até o vencimento, já com imposto e custódia.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Simulador até o vencimento</legend>
+  <div class="campo"><label for="tit">Título</label><div class="entrada"><select id="tit"></select></div><span class="ajuda">Só os títulos à venda hoje. Renda+ e Educa+ pagam em parcelas e ficam fora do simulador. Para o IGP-M+, usamos a inflação informada como aproximação.</span></div>
+<div class="campo"><label for="valor">Valor investido</label><div class="entrada"><span>R$</span><input id="valor" type="number" inputmode="decimal" step="any" value="10000" ></div></div>
+  </fieldset>
+  <fieldset><legend>Premissas para os pós-fixados</legend>
+<div class="campo"><label for="ipca">Inflação média até o vencimento</label><div class="entrada"><input id="ipca" type="number" inputmode="decimal" step="any" value="" ><span>% a.a.</span></div><span class="ajuda">Começa pela mediana do Focus para o próximo ano.</span></div><div class="campo"><label for="selic">Selic média até o vencimento</label><div class="entrada"><input id="selic" type="number" inputmode="decimal" step="any" value="" ><span>% a.a.</span></div><span class="ajuda">Começa pela mediana do Focus para o fim do próximo ano.</span></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot" id="vRot">Valor líquido no vencimento</span>
+    <div class="big" id="vBig">—</div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="rot">Rentabilidade líquida</span><b id="kLiq">—</b><small>ao ano, após IR e custódia</small></div>
+    <div class="kpi"><span class="rot">Acima da inflação</span><b id="kReal">—</b><small>ao ano, com a inflação que você informou</small></div>
+    <div class="kpi"><span class="rot">Imposto de Renda</span><b id="kIr">—</b><small id="kIrS"></small></div>
+    <div class="kpi"><span class="rot">Custódia da B3</span><b id="kCust">—</b><small>0,20% a.a.; Tesouro Selic isento até R$ 10 mil</small></div>
+  </div>
+  <p class="aviso-calc">Simulação educacional para quem leva o título até o vencimento. Quem vende antes recebe o preço de mercado do dia, que pode ser maior ou menor que o valor aplicado. Juros semestrais são somados sem reinvestimento. Não é recomendação de compra.</p>
+</div>
+</div></section>
+<section class="secao" style="padding-top:8px"><div class="wrap">
+  <div class="painel">
+    <h2>Curva de juros do Tesouro: taxa por prazo</h2>
+    <div class="legenda"><span><i style="background:#2A2824"></i>Tesouro Prefixado (% a.a.)</span><span><i style="background:#1D6B5A"></i>Tesouro IPCA+ (% a.a. acima da inflação)</span></div>
+    <div class="fig"><svg id="g" role="img" aria-label="Gráfico da taxa dos títulos prefixados e IPCA+ por ano de vencimento"></svg></div>
+  </div>
+  <div class="painel" style="margin-top:20px">
+    <h2 id="tabT">Títulos à venda</h2>
+    <div class="scroll"><table class="tab">
+      <thead><tr><th>Título</th><th>Vencimento</th><th>Taxa de compra</th><th>Em 30 dias</th><th>Preço unitário</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como ler</h2>
+    <ul>
+      <li><b>Prefixado:</b> a taxa é o rendimento bruto ao ano, travado se você levar até o vencimento.</li>
+      <li><b>IPCA+:</b> paga a inflação do período mais a taxa mostrada. É a forma mais direta de proteger o poder de compra no longo prazo.</li>
+      <li><b>Selic:</b> acompanha a Selic, com um pequeno ágio ou deságio. É o título usado para reserva de emergência.</li>
+      <li><b>Em 30 dias:</b> quanto a taxa mudou no último mês. Taxa subindo derruba o preço de quem já tem o título, e o contrário também vale.</li>
+      <li>O IR segue a tabela regressiva (22,5% a 15%). A custódia da B3 é de 0,20% ao ano, e o Tesouro Selic é isento dela até R$ 10 mil por CPF (<a href="https://www.b3.com.br/en_us/products-and-services/fee-schedules/tesouro-direto-fees" target="_blank" rel="noopener">B3</a>).</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Fontes</h2>
+    <ul class="fonte">
+      <li>Tesouro Nacional, Tesouro Transparente: Taxas dos Títulos Ofertados pelo Tesouro Direto (taxas e preços de compra e venda do dia útil anterior).</li>
+      <li>Expectativas de inflação e Selic: Boletim Focus, Banco Central.</li>
+      <li id="atual">Atualização automática todo dia útil.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/titulos.js"></script>
+<script src="dados/macro.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const TT = window.TITULOS, MC = window.MACRO;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dBr = iso => iso.split('-').reverse().join('/');
+const fam = t => /Selic/.test(t) ? 'selic' : /IGPM/.test(t) ? 'igpm' : /Renda\+|Educa\+/.test(t) ? 'parcelas' : /IPCA/.test(t) ? 'ipca' : 'pre';
+const anosAte = iso => (new Date(iso + 'T12:00:00') - new Date()) / (365.25*864e5);
+const aliq = d => d <= 180 ? .225 : d <= 360 ? .20 : d <= 720 ? .175 : .15;
+let lista = [];
+// premissas padrão a partir do Focus
+if(MC && MC.focus){
+  const ano = MC.focus.anos[1], get = n => (MC.focus.linhas.find(l => l.indicador.startsWith(n)) || {anos:{}}).anos[ano];
+  const ip = get('IPCA'), se = get('Selic');
+  if(ip != null && !$('ipca').value) $('ipca').value = (+ip).toFixed(2);
+  if(se != null && !$('selic').value) $('selic').value = (+se).toFixed(2);
+}
+if(!$('ipca').value) $('ipca').value = '4.5';
+if(!$('selic').value) $('selic').value = (window.MERCADO && MERCADO.selic.valor) || '';
+function montar(){
+  if(!TT){ $('tb').innerHTML = '<tr><td colspan="5">Dados do Tesouro ainda não carregados.</td></tr>'; return; }
+  const ord0 = {selic:0, pre:1, ipca:2, igpm:3, parcelas:4};
+  lista = TT.titulos.filter(t => t.taxa_compra > 0).sort((a,b) => ord0[fam(a.tipo)] - ord0[fam(b.tipo)] || a.tipo.localeCompare(b.tipo) || a.vencimento.localeCompare(b.vencimento));
+  $('carimbo').textContent = `Tesouro Direto · taxas de ${dBr(TT.data_base)}`;
+  $('tabT').textContent = `Títulos à venda em ${dBr(TT.data_base)}`;
+  T.set('atual', `Taxas de ${dBr(TT.data_base)}, comparadas com ${dBr(TT.data_comparacao)}. Atualização automática todo dia útil.`);
+  const ipcas = lista.filter(t => t.tipo === 'Tesouro IPCA+'), pres = lista.filter(t => t.tipo === 'Tesouro Prefixado');
+  if(ipcas.length && pres.length){
+    const mi = Math.max(...ipcas.map(t => t.taxa_compra)), mp = Math.max(...pres.map(t => t.taxa_compra));
+    $('titulo').textContent = `O Tesouro paga até IPCA + ${T.pct(mi)} e até ${T.pct(mp)} prefixado ao ano`;
+  }
+  const ord = {selic:0, pre:1, ipca:2, igpm:3}; const simul = lista.filter(t => fam(t.tipo) !== 'parcelas').sort((a,b) => ord[fam(a.tipo)] - ord[fam(b.tipo)] || a.tipo.localeCompare(b.tipo) || a.vencimento.localeCompare(b.vencimento));
+  $('tit').innerHTML = simul.map((t,i) => `<option value="${lista.indexOf(t)}">${esc(t.tipo)} ${t.vencimento.slice(0,4)}</option>`).join('');
+  const linhas = [], grupos = {};
+  lista.forEach(t => { if(fam(t.tipo) === 'parcelas'){ (grupos[t.tipo] = grupos[t.tipo] || []).push(t); return; }
+    const d = t.taxa_venda_30d == null ? null : t.taxa_venda - t.taxa_venda_30d;
+    const txt = fam(t.tipo) === 'selic' ? `Selic + ${T.num(t.taxa_compra,4)}%` : fam(t.tipo) === 'pre' ? T.pct(t.taxa_compra) + ' a.a.' : `${fam(t.tipo) === 'igpm' ? 'IGP-M' : 'IPCA'} + ${T.pct(t.taxa_compra)}`;
+    linhas.push(`<tr><td>${esc(t.tipo)}</td><td>${dBr(t.vencimento)}</td><td>${txt}</td><td>${d == null ? '—' : (d > 0 ? '+' : '') + T.num(d,2) + ' p.p.'}</td><td>${T.brl(t.pu_compra,2)}</td></tr>`); });
+  Object.entries(grupos).forEach(([tipo, ts]) => { const tx = ts.map(t => t.taxa_compra);
+    linhas.push(`<tr><td>${esc(tipo)}</td><td>${ts.length} vencimentos, ${ts[0].vencimento.slice(0,4)} a ${ts.at(-1).vencimento.slice(0,4)}</td><td>IPCA + ${T.pct(Math.min(...tx))} a ${T.pct(Math.max(...tx))}</td><td>—</td><td>a partir de ${T.brl(Math.min(...ts.map(t => t.pu_compra)),2)}</td></tr>`); });
+  $('tb').innerHTML = linhas.join('');
+  const x = t => new Date(t.vencimento + 'T12:00:00').getFullYear() + new Date(t.vencimento + 'T12:00:00').getMonth()/12;
+  const serie = (f, cor) => ({pts: lista.filter(f).map(t => [x(t), t.taxa_compra]).sort((a,b) => a[0]-b[0]), cor});
+  T.grafico($('g'), [serie(t => t.tipo === 'Tesouro Prefixado', '#2A2824'), serie(t => t.tipo === 'Tesouro IPCA+', '#1D6B5A')].filter(s => s.pts.length > 1),
+    {xfmt: v => String(Math.round(v)), yfmt: v => T.num(v,0) + '%', semZero: true});
+}
+function calcular(){
+  if(!lista.length) return;
+  const t = lista[+$('tit').value] || lista[0], v = T.val('valor'), ip = T.val('ipca')/100, se = T.val('selic')/100;
+  const anos = Math.max(anosAte(t.vencimento), 1/365), dias = anos*365.25, f = fam(t.tipo), tx = t.taxa_compra/100;
+  const anual = f === 'pre' ? tx : f === 'selic' ? (1+se)*(1+tx) - 1 : (1+ip)*(1+tx) - 1;
+  const bruto = v*Math.pow(1+anual, anos), ganho = bruto - v;
+  const base = f === 'selic' ? Math.max(0, v - 10000) : v;
+  const cust = base * (Math.pow(1+anual, anos) - 1) / (anual || 1e-9) * 0.002;  // 0,20% a.a. sobre o saldo médio
+  const ir = Math.max(0, ganho - cust) * aliq(dias), liq = bruto - cust - ir;
+  const taxaLiq = Math.pow(liq/v, 1/anos) - 1, real = (1+taxaLiq)/(1+ip) - 1;
+  T.set('vRot', `${t.tipo} ${t.vencimento.slice(0,4)}: líquido em ${dBr(t.vencimento)}`);
+  T.set('vBig', T.brl(liq));
+  T.set('vTxt', `${T.brl(v)} aplicados por ${T.num(anos,1)} anos, rendendo ${T.pct(anual*100)} ao ano bruto. Em valores de hoje, com a inflação informada, isso equivale a ${T.brl(liq/Math.pow(1+ip, anos))}.`);
+  T.set('kLiq', T.pct(taxaLiq*100)); T.set('kReal', T.pct(real*100));
+  T.set('kIr', T.brl(ir)); T.set('kIrS', `alíquota de ${T.pct(aliq(dias)*100,1)} sobre o ganho`);
+  T.set('kCust', T.brl(cust));
+}
+montar();
+T.memoria('titulos', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>
