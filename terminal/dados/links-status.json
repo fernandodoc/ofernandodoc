@@ -196,20 +196,20 @@
    "http": 403,
    "final": "https://sidra.ibge.gov.br/"
   },
-  "https://www.tesourotransparente.gov.br/temas/divida-publica-federal/relatorio-mensal-da-divida-rmd": {
-   "situacao": "quebrado",
-   "http": 404,
-   "final": "https://www.tesourotransparente.gov.br/temas/divida-publica-federal/relatorio-mensal-da-divida-rmd"
+  "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
    "situacao": "ok",
    "http": 200,
    "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn-conteudos-relacionados"
   },
-  "https://www.gov.br/fazenda/pt-br/assuntos/politica-fiscal/prisma-fiscal": {
-   "situacao": "quebrado",
-   "http": 404,
-   "final": "https://www.gov.br/fazenda/pt-br/assuntos/politica-fiscal/prisma-fiscal"
+  "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal": {
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal"
   },
   "https://www12.senado.leg.br/ifi": {
    "situacao": "ok",
@@ -234,7 +234,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
+   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
@@ -242,7 +242,7 @@
    "final": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
   },
   "https://fred.stlouisfed.org/": {
-   "situacao": "quebrado",
+   "situacao": "bloqueado",
    "http": null,
    "final": "https://fred.stlouisfed.org/",
    "erro": "TimeoutError"
@@ -353,7 +353,7 @@
    "final": "https://www.bloomberglinea.com.br/"
   },
   "https://www.infomoney.com.br/": {
-   "situacao": "quebrado",
+   "situacao": "bloqueado",
    "http": null,
    "final": "https://www.infomoney.com.br/",
    "erro": "TimeoutError"
