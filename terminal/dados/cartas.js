@@ -9,7 +9,7 @@
 //     nota: "Seu comentário em 2 ou 3 frases, com as suas palavras." },
 //   Não copie trechos longos da carta: resuma e aponte o link da fonte.
 //
-// O arquivo cartas-status.js é gerado pelo robô (verificar_cartas.py) e diz quais links responderam.
+// O arquivo links-status.js é gerado pelo robô (verificar_links.py) e diz quais links responderam.
 window.CARTAS = {
   atualizado_em: "2026-12-07",
   destaques: [],

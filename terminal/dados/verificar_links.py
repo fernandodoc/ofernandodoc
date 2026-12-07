@@ -1,6 +1,6 @@
-"""Confere se os links da Carta dos gestores ainda respondem.
+"""Confere se os links da Carta dos gestores e da Sala de inteligência ainda respondem.
 
-Lê terminal/dados/cartas.js, abre cada URL e grava cartas-status.js/.json com:
+Lê terminal/dados/cartas.js e sala.js, abre cada URL e grava links-status.js/.json com:
   ok          -> respondeu 2xx/3xx
   bloqueado   -> o site recusou o robô (401, 403, 429, 5xx); o link pode estar bom
   quebrado    -> 404/410 ou o domínio não respondeu
@@ -27,8 +27,10 @@ def checar(url):
 
 
 def main():
-    linhas = (AQUI / "cartas.js").read_text(encoding="utf-8").splitlines()
-    texto = "\n".join(l for l in linhas if not l.lstrip().startswith("//"))
+    texto = ""
+    for nome in ("cartas.js", "sala.js"):
+        linhas = (AQUI / nome).read_text(encoding="utf-8").splitlines()
+        texto += "\n".join(l for l in linhas if not l.lstrip().startswith("//")) + "\n"
     urls = list(dict.fromkeys(re.findall(r'url:\s*"([^"]+)"', texto)))
     links = {}
     for u in urls:
@@ -36,8 +38,8 @@ def main():
         print(f"{links[u]['situacao']:9} {links[u]['http']} {u} -> {links[u]['final']}")
     agora = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
     dados = {"verificado_em": agora, "links": links}
-    (AQUI / "cartas-status.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
-    (AQUI / "cartas-status.js").write_text("window.CARTAS_STATUS = " + json.dumps(dados, ensure_ascii=False) + ";\n", encoding="utf-8")
+    (AQUI / "links-status.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    (AQUI / "links-status.js").write_text("window.LINKS_STATUS = " + json.dumps(dados, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

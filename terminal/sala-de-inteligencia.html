@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala de inteligência: agenda de juros e fontes oficiais | Terminal Fernando Cláudio</title>
+<meta name="description" content="Agenda das decisões do Copom e do Fed, quadro do dia com Selic, inflação e Focus, e as fontes oficiais que movem o mercado, em um só lugar.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/sala-de-inteligencia.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sala de inteligência: agenda de juros e fontes oficiais | Terminal Fernando Cláudio">
+<meta property="og:description" content="Agenda das decisões do Copom e do Fed, quadro do dia com Selic, inflação e Focus, e as fontes oficiais que movem o mercado, em um só lugar.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/sala-de-inteligencia.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Sala de inteligência</nav>
+<section class="t-head hub-hero"><div class="wrap">
+  <div>
+    <span class="carimbo mono">Sala de inteligência · fontes primárias</span>
+    <h1 id="titulo">O que move os juros e o mercado, direto da fonte</h1>
+    <p>A agenda das decisões de juros no Brasil e nos EUA, os números que importam hoje e as fontes oficiais onde a informação nasce, antes de virar manchete.</p>
+  </div>
+  <div class="ficha">
+    <h2><span>Quadro do dia</span><span id="qData"></span></h2>
+    <dl>
+      <dt>Selic meta</dt><dd id="qSelic">—</dd>
+      <dt>IPCA em 12 meses</dt><dd id="qIpca">—</dd>
+      <dt id="qFiT">IPCA esperado (Focus)</dt><dd id="qFi">—</dd>
+      <dt id="qFsT">Selic esperada no fim do ano (Focus)</dt><dd id="qFs">—</dd>
+    </dl>
+    <p class="nota">Fonte: Banco Central (SGS e Boletim Focus). Séries completas no <a href="painel-macro.html">Painel macro</a>.</p>
+  </div>
+</div></section>
+<section class="secao"><div class="wrap">
+  <header><h2>Agenda de juros</h2><p>As próximas decisões do Copom e do Fed. Quando as duas caem no mesmo dia, o mercado chama de superquarta.</p></header>
+  <ul class="livro-razao agenda" id="agenda"></ul>
+</div></section>
+<section class="secao" id="notas" hidden><div class="wrap">
+  <header><h2>Notas de cenário</h2><p>Leituras minhas sobre o que saiu nas fontes oficiais. São opinião, não recomendação.</p></header>
+  <ul class="livro-razao" id="listaNotas"></ul>
+</div></section>
+<section class="secao"><div class="wrap">
+  <header><h2>Fontes</h2><p id="contagem">Os links abrem a página oficial de cada fonte, em nova aba.</p></header>
+  <div class="filtros" role="group" aria-label="Filtrar fontes">
+    <button type="button" data-cat="" aria-pressed="true">Todas</button>
+    <button type="button" data-cat="oficial" aria-pressed="false">Oficiais Brasil</button>
+    <button type="button" data-cat="exterior" aria-pressed="false">Oficiais exterior</button>
+    <button type="button" data-cat="dados" aria-pressed="false">Dados de empresas e fundos</button>
+    <button type="button" data-cat="noticias" aria-pressed="false">Notícias</button>
+    <div class="entrada busca"><span>Buscar</span><input id="busca" type="search" placeholder="Fonte ou tema" aria-label="Buscar fonte"></div>
+  </div>
+  <ul class="livro-razao gestoras" id="lista"></ul>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Uma rotina simples</h2>
+    <ul>
+      <li><b>Segunda-feira:</b> o Boletim Focus mostra como mudaram as projeções do mercado para inflação, Selic, PIB e câmbio.</li>
+      <li><b>Dia de Copom:</b> o comunicado sai no fim da tarde do segundo dia de reunião. Leia a decisão e, principalmente, o que mudou no texto em relação ao comunicado anterior.</li>
+      <li><b>Semana seguinte:</b> a ata explica o raciocínio completo. É ali que o Banco Central costuma sinalizar os próximos passos.</li>
+      <li><b>Todo mês:</b> o IPCA, no calendário do IBGE, e o resultado fiscal do Tesouro. Inflação e contas públicas explicam boa parte do nível dos juros longos.</li>
+      <li><b>Exterior:</b> as decisões do Fed e a inflação americana mexem com o dólar e com o apetite por risco no Brasil.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>O que esta sala não é</h2>
+    <ul>
+      <li>Não é recomendação de investimento. Informação de cenário serve para entender o contexto, não para decidir sozinha uma compra ou venda.</li>
+      <li>Datas: calendário do Copom divulgado pelo Banco Central e calendário do FOMC divulgado pelo Federal Reserve em 12/11/2026. As datas de 2027 do Fed são provisórias até cada reunião anterior confirmá-las.</li>
+      <li>A lista de fontes é uma curadoria educacional. Não há parceria nem remuneração dos sites citados.</li>
+      <li id="atual">Links conferidos automaticamente todo dia útil.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer entender o que esse cenário muda na sua carteira?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: objetivos, prazos, impostos e o que você já tem investido. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/sala.js"></script>
+<script src="dados/macro.js"></script>
+<script src="dados/links-status.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const SA = window.SALA || {agenda: [], fontes: [], notas: []}, S = (window.LINKS_STATUS || {}).links || {}, MC = window.MACRO, MK = window.MERCADO;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dom = u => { try { return new URL(u).hostname.replace(/^www\d*\./, ''); } catch(e){ return ''; } };
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const dia = iso => new Date(iso + 'T12:00:00');
+const dCurta = iso => { const d = dia(iso); return `${d.getDate()} ${MES[d.getMonth()]} ${d.getFullYear()}`; };
+const dLonga = iso => { const d = dia(iso); return `${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const NOMES = {oficial: 'Oficial · Brasil', exterior: 'Oficial · exterior', dados: 'Dados', noticias: 'Notícias'};
+// quadro do dia
+if(MK){ T.set('qSelic', T.pct(MK.selic.valor)); T.set('qIpca', T.pct(MK.ipca.valor)); T.set('qData', MK.atualizado_em_texto); }
+if(MC && MC.focus){
+  const ano = MC.focus.anos[MC.focus.anos.length - 1], get = n => (MC.focus.linhas.find(l => l.indicador.startsWith(n)) || {anos:{}}).anos[ano];
+  T.set('qFiT', `IPCA esperado para ${ano} (Focus)`); T.set('qFsT', `Selic esperada no fim de ${ano} (Focus)`);
+  if(get('IPCA') != null) T.set('qFi', T.pct(get('IPCA')));
+  if(get('Selic') != null) T.set('qFs', T.pct(get('Selic')));
+}
+// agenda: só as próximas
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const prox = (SA.agenda || []).filter(e => dia(e.data) >= hoje).sort((a,b) => a.data.localeCompare(b.data));
+const conta = {}; prox.forEach(e => conta[e.data] = (conta[e.data] || 0) + 1);
+const faltam = iso => { const n = Math.round((dia(iso) - hoje) / 864e5); return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : `Em ${n} dias`; };
+$('agenda').innerHTML = prox.length ? prox.slice(0, 6).map(e => `<li><div class="item ev ev-${esc(e.quem)}"><strong>${dCurta(e.data)}</strong><p>${esc(e.titulo)}<small>${esc(e.detalhe)}</small></p><span class="st">${conta[e.data] > 1 ? 'Superquarta · ' : ''}${faltam(e.data)}</span></div></li>`).join('')
+  : '<li><div class="item"><p>Agenda a atualizar.</p></div></li>';
+if(prox.length){
+  const p = prox[0], mesmo = prox.filter(e => e.data === p.data);
+  $('titulo').textContent = mesmo.length > 1 ? `Próxima decisão de juros: Copom e Fed em ${dLonga(p.data)}` : `Próxima decisão de juros: ${p.quem === 'fed' ? 'Fed' : 'Copom'} em ${dLonga(p.data)}`;
+}
+// notas
+const notas = (SA.notas || []).slice().sort((a,b) => String(b.data).localeCompare(String(a.data)));
+if(notas.length){
+  $('notas').hidden = false;
+  $('listaNotas').innerHTML = notas.map(n => `<li><${n.url ? `a href="${esc(n.url)}" target="_blank" rel="noopener nofollow"` : 'div class="item"'}><strong>${esc(n.titulo)}</strong><p>${esc(n.texto)}<small>${dCurta(n.data)}</small></p><span class="st">${n.url ? 'Fonte ↗' : 'Nota'}</span></${n.url ? 'a' : 'div'}></li>`).join('');
+}
+// fontes
+let cat = '';
+function desenhar(){
+  const q = norm($('busca').value.trim());
+  const vis = SA.fontes.filter(f => (!cat || f.categoria === cat) && (!q || norm(f.nome + ' ' + f.sobre).includes(q)));
+  $('lista').innerHTML = vis.length ? vis.map(f => {
+    const st = S[f.url], fora = st && st.situacao === 'quebrado';
+    return `<li${fora ? ' class="fora"' : ''}><a href="${esc(f.url)}" target="_blank" rel="noopener nofollow"><strong>${esc(f.nome)}</strong><p>${esc(f.sobre)}<small>${NOMES[f.categoria] || ''} · ${esc(dom(f.url))}</small></p><span class="st">${fora ? 'Link fora do ar' : 'Abrir ↗'}</span></a></li>`;
+  }).join('') : '<li><div class="item"><p>Nenhuma fonte encontrada com esse filtro.</p></div></li>';
+  T.set('contagem', `${vis.length} de ${SA.fontes.length} fontes. Os links abrem em nova aba.`);
+}
+document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+  cat = b.dataset.cat;
+  document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  desenhar();
+}));
+$('busca').addEventListener('input', desenhar);
+const v = (window.LINKS_STATUS || {}).verificado_em;
+if(v) T.set('atual', `Links conferidos automaticamente em ${v.split('-').reverse().join('/')}. Lista revisada em ${String(SA.atualizado_em).split('-').reverse().join('/')}.`);
+desenhar();
+
+}
+</script>
+</body>
+</html>
