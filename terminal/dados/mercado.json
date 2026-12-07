@@ -4,16 +4,19 @@
   "selic": {
     "valor": 13.75,
     "nome": "Selic meta",
-    "fonte": "Copom / Banco Central (SGS 432)"
+    "data_ref": "09/12/2026",
+    "fonte": "Banco Central, SGS 432"
   },
   "cdi": {
     "valor": 13.65,
     "nome": "CDI",
-    "fonte": "estimado como Selic meta − 0,10 p.p. até a próxima atualização (SGS 4389)"
+    "data_ref": "04/12/2026",
+    "fonte": "Banco Central, SGS 4389"
   },
   "ipca": {
-    "valor": null,
+    "valor": 4.63,
     "nome": "IPCA 12 meses",
-    "fonte": "IBGE via Banco Central (SGS 13522)"
+    "data_ref": "01/10/2026",
+    "fonte": "Banco Central, SGS 13522"
   }
 }
