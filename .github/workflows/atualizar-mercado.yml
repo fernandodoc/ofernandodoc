@@ -17,6 +17,8 @@ jobs:
       - run: python terminal/dados/atualizar_indices.py
       - run: python terminal/dados/atualizar_macro.py
       - run: python terminal/dados/atualizar_titulos.py
+      - run: python terminal/dados/verificar_cartas.py
+        continue-on-error: true
       - name: Commit se mudou
         run: |
           git config user.name "github-actions[bot]"

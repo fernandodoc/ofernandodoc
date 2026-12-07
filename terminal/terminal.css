@@ -142,3 +142,14 @@
 .kpis3 .kpi b{font-size:32px}
 @media (max-width:980px){.kpis3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.kpis3{grid-template-columns:minmax(0,1fr)}}
+
+/* carta dos gestores */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.filtros button{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--tinta);background:transparent;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--tinta)}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--bege)}
+.filtros button:hover{background:var(--jade-claro)}
+.filtros button[aria-pressed=true]:hover{background:var(--tinta)}
+.filtros .busca{flex:1 1 16rem;max-width:22rem;margin-left:auto}
+.gestoras li.fora a{opacity:.6}
+.gestoras li.fora .st{border-color:#9A3B2E;color:#9A3B2E}
+@media (max-width:600px){.filtros .busca{margin-left:0;max-width:none}}

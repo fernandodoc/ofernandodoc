@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta dos gestores: onde ler as cartas mensais das gestoras | Terminal Fernando Cláudio</title>
+<meta name="description" content="As páginas onde as principais gestoras do Brasil e do exterior publicam suas cartas mensais, com um guia para ler cada carta com olhar crítico.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/carta-dos-gestores.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Carta dos gestores: onde ler as cartas mensais das gestoras | Terminal Fernando Cláudio">
+<meta property="og:description" content="As páginas onde as principais gestoras do Brasil e do exterior publicam suas cartas mensais, com um guia para ler cada carta com olhar crítico.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/carta-dos-gestores.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Carta dos gestores</nav>
+<section class="t-head"><div class="wrap">
+  <span class="carimbo mono" id="carimbo">Carta dos gestores · leitura de cenário</span>
+  <h1>O que os gestores estão dizendo, direto na fonte</h1>
+  <p>Todo mês, as gestoras explicam aos cotistas como leram o cenário, onde erraram e como estão posicionadas. Reunimos onde cada uma publica e um roteiro para ler essas cartas com olhar crítico.</p>
+</div></section>
+<section class="secao" id="destaques" hidden><div class="wrap">
+  <header><h2>Leituras do mês</h2><p>Cartas que li e comentei. O comentário é meu; a carta completa está no link da gestora.</p></header>
+  <ul class="livro-razao" id="listaDest"></ul>
+</div></section>
+<section class="secao"><div class="wrap">
+  <header><h2>Onde cada gestora publica</h2><p id="contagem">Os links abrem a página oficial da gestora, em nova aba.</p></header>
+  <div class="filtros" role="group" aria-label="Filtrar gestoras">
+    <button type="button" data-cat="" aria-pressed="true">Todas</button>
+    <button type="button" data-cat="brasil" aria-pressed="false">Independentes</button>
+    <button type="button" data-cat="bancos" aria-pressed="false">Bancos e cooperativas</button>
+    <button type="button" data-cat="global" aria-pressed="false">Internacionais</button>
+    <div class="entrada busca"><span>Buscar</span><input id="busca" type="search" placeholder="Nome ou estilo" aria-label="Buscar gestora"></div>
+  </div>
+  <ul class="livro-razao gestoras" id="lista"></ul>
+  <p class="aviso-calc" id="verif" style="margin-top:18px">Quando a gestora não tem uma página só de cartas, o link leva ao site oficial, onde a carta costuma ficar na página de cada fundo.</p>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como ler uma carta de gestor</h2>
+    <ul>
+      <li><b>Comece pelo cenário.</b> Que leitura de juros, inflação, câmbio e atividade o gestor faz? Compare com o <a href="painel-macro.html">Painel macro</a> e com o Focus.</li>
+      <li><b>Veja a atribuição de resultado.</b> Uma boa carta diz o que ganhou e o que perdeu dinheiro no mês. Desconfie de quem só explica os acertos.</li>
+      <li><b>Procure o que mudou.</b> A informação está na mudança de posição em relação à carta anterior, não na foto do mês.</li>
+      <li><b>Leia mais de uma casa.</b> Gestores competentes discordam. O valor está em entender os argumentos, não em escolher um lado.</li>
+      <li><b>Separe fato de opinião.</b> Dados de inflação ou de atividade são fatos. A trajetória que o gestor projeta é opinião, e pode errar.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>O que a carta não é</h2>
+    <ul>
+      <li>Não é recomendação para você. A carta explica a estratégia de um fundo, com o risco e o prazo daquele fundo.</li>
+      <li>Rentabilidade passada não garante resultado futuro. Antes de investir, leia a lâmina, o regulamento e as taxas do fundo.</li>
+      <li>A lista é uma curadoria educacional de fontes públicas. Não há parceria, remuneração nem relação comercial com as gestoras citadas, e a presença na lista não é indicação de fundo.</li>
+      <li id="atual">Links conferidos automaticamente todo dia útil.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer entender o que esse cenário muda na sua carteira?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: objetivos, prazos, impostos e o que você já tem investido. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/cartas.js"></script>
+<script src="dados/cartas-status.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const C = window.CARTAS || {gestoras: [], destaques: []}, S = (window.CARTAS_STATUS || {}).links || {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dom = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return ''; } };
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const mesTxt = m => { const [a, n] = String(m).split('-'); return n ? `${MESES[+n-1]} de ${a}` : m; };
+const NOMES = {brasil: 'Independente', bancos: 'Banco ou cooperativa', global: 'Internacional'};
+let cat = '';
+// leituras do mês (só aparece quando houver)
+const dest = (C.destaques || []).slice().sort((a,b) => String(b.mes).localeCompare(String(a.mes)));
+if(dest.length){
+  $('destaques').hidden = false;
+  $('listaDest').innerHTML = dest.map(d => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener nofollow"><strong>${esc(d.gestora)}</strong><p>${esc(d.nota || '')}<small>${esc(d.titulo || '')} · ${esc(mesTxt(d.mes))}</small></p><span class="st">Ler a carta ↗</span></a></li>`).join('');
+}
+function desenhar(){
+  const q = norm($('busca').value.trim());
+  const vis = C.gestoras.filter(g => (!cat || g.categoria === cat) && (!q || norm(g.nome + ' ' + g.foco).includes(q)));
+  $('lista').innerHTML = vis.length ? vis.map(g => {
+    const st = S[g.url], fora = st && st.situacao === 'quebrado';
+    const rot = fora ? 'Link fora do ar' : g.tipo === 'cartas' ? 'Ver cartas ↗' : 'Site oficial ↗';
+    return `<li${fora ? ' class="fora"' : ''}><a href="${esc(g.url)}" target="_blank" rel="noopener nofollow"><strong>${esc(g.nome)}</strong><p>${esc(g.foco)}<small>${NOMES[g.categoria] || ''} · ${esc(dom(g.url))}</small></p><span class="st">${rot}</span></a></li>`;
+  }).join('') : '<li><div class="item"><p>Nenhuma gestora encontrada com esse filtro.</p></div></li>';
+  T.set('contagem', `${vis.length} de ${C.gestoras.length} gestoras. Os links abrem a página oficial de cada uma, em nova aba.`);
+}
+document.querySelectorAll('.filtros button').forEach(b => b.addEventListener('click', () => {
+  cat = b.dataset.cat;
+  document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  desenhar();
+}));
+$('busca').addEventListener('input', desenhar);
+T.set('carimbo', `Carta dos gestores · ${C.gestoras.length} gestoras`);
+const v = (window.CARTAS_STATUS || {}).verificado_em;
+if(v) T.set('atual', `Links conferidos automaticamente em ${v.split('-').reverse().join('/')}. Lista revisada em ${String(C.atualizado_em).split('-').reverse().join('/')}.`);
+desenhar();
+
+}
+</script>
+</body>
+</html>
