@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDB vs LCI/LCA: qual rende mais líquido? | Terminal Fernando Cláudio</title>
+<meta name="description" content="Compare o rendimento líquido de CDB e LCI/LCA no mesmo prazo, com a tabela regressiva de IR, e descubra a taxa que empata os dois.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/cdb-lci-lca.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="CDB vs LCI/LCA: qual rende mais líquido? | Terminal Fernando Cláudio">
+<meta property="og:description" content="Compare o rendimento líquido de CDB e LCI/LCA no mesmo prazo, com a tabela regressiva de IR, e descubra a taxa que empata os dois.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/cdb-lci-lca.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / CDB vs LCI/LCA</nav>
+<section class="t-head"><div class="wrap">
+  <h1>CDB ou LCI/LCA: qual sobra mais no seu bolso?</h1>
+  <p>O CDB paga Imposto de Renda; a LCI e a LCA são isentas para pessoa física. Por isso um percentual do CDI menor pode render mais. Aqui você compara o líquido no mesmo prazo.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Aplicação</legend>
+<div class="campo"><label for="valor">Valor aplicado</label><div class="entrada"><span>R$</span><input id="valor" type="number" inputmode="decimal" step="any" value="50000" ></div></div><div class="campo"><label for="dias">Prazo</label><div class="entrada"><input id="dias" type="number" inputmode="decimal" step="1" value="720" ><span>dias</span></div><span class="ajuda">O prazo define a alíquota de IR do CDB. Mínimo de 30 dias, quando o IOF zera.</span><div class="atalhos"><button type="button" data-alvo="dias" data-v="180">6 meses</button><button type="button" data-alvo="dias" data-v="365">1 ano</button><button type="button" data-alvo="dias" data-v="720">2 anos</button><button type="button" data-alvo="dias" data-v="1080">3 anos</button></div></div><div class="campo"><label for="cdi">CDI</label><div class="entrada"><input id="cdi" type="number" inputmode="decimal" step="any" value="" data-mercado="cdi"><span>% a.a.</span></div><span class="ajuda">Começa pelo CDI de referência do dia. Ele muda ao longo do prazo.</span></div>
+  </fieldset>
+  <fieldset><legend>Ofertas que você recebeu</legend>
+<div class="campo"><label for="pCdb">CDB paga</label><div class="entrada"><input id="pCdb" type="number" inputmode="decimal" step="any" value="110" ><span>% do CDI</span></div></div><div class="campo"><label for="pLci">LCI ou LCA paga</label><div class="entrada"><input id="pLci" type="number" inputmode="decimal" step="any" value="92" ><span>% do CDI</span></div></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot" id="vRot">Resultado</span>
+    <div class="big" id="vBig">—</div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><span class="rot">CDB líquido</span><b id="kCdb">—</b><small id="kCdbS"></small></div>
+    <div class="kpi"><span class="rot">LCI/LCA líquido</span><b id="kLci">—</b><small id="kLciS"></small></div>
+    <div class="kpi"><span class="rot">Para empatar, o CDB precisa pagar</span><b id="kEqCdb">—</b><small>do CDI, neste prazo</small></div>
+    <div class="kpi"><span class="rot">Ou a LCI/LCA precisa pagar</span><b id="kEqLci">—</b><small>do CDI, neste prazo</small></div>
+  </div>
+  <div class="painel">
+    <h2>Tabela regressiva do IR na renda fixa</h2>
+    <div class="scroll"><table class="tab">
+      <thead><tr><th>Prazo da aplicação</th><th>Alíquota</th><th>CDB que empata a sua LCI/LCA</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+  <p class="aviso-calc">Simulação educacional com CDI constante no período. Não considera risco de crédito do emissor, liquidez nem custos. Confira prazo de carência, vencimento e garantias no documento de cada título.</p>
+</div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como a conta é feita</h2>
+    <ul>
+      <li>Dias úteis estimados em <code>dias × 252 ÷ 365</code>.</li>
+      <li>Fator diário do CDI: <code>(1 + CDI)^(1/252) − 1</code>, multiplicado pelo percentual contratado e capitalizado nos dias úteis.</li>
+      <li>IR do CDB sobre o rendimento, pela alíquota do prazo total. A taxa de empate é achada numericamente, não pela regra de bolso <code>LCI ÷ (1 − IR)</code>, que só é aproximada.</li>
+    </ul>
+    <h2 style="margin-top:28px">Regras usadas</h2>
+    <ul class="fonte">
+      <li>IR regressivo de 22,5% a 15% sobre aplicações de renda fixa: Lei nº 11.033/2004, art. 1º.</li>
+      <li>Isenção de IR para pessoa física em LCI e LCA: Lei nº 11.033/2004, art. 3º, inciso IV.</li>
+      <li>A MP nº 1.303/2025 propunha IR de 5% sobre LCI e LCA emitidas a partir de 2026, mas perdeu a vigência em outubro de 2025 sem ser votada. A isenção segue valendo (<a href="https://istoedinheiro.com.br/com-derrubada-de-mp-veja-como-fica-a-tributacao-dos-investimentos" target="_blank" rel="noopener">IstoÉ Dinheiro</a>). Regra conferida em 07/12/2026.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Antes de escolher</h2>
+    <ul>
+      <li>LCI e LCA têm prazo mínimo de resgate fixado pelo Conselho Monetário Nacional. Se você pode precisar do dinheiro antes, a isenção não ajuda.</li>
+      <li>CDB, LCI e LCA contam com o FGC até R$ 250 mil por CPF e por instituição, com teto global. Acima disso o risco é do emissor.</li>
+      <li>Compare sempre no mesmo prazo e com o mesmo emissor. Um percentual maior pode estar pagando por um risco maior.</li>
+      <li>A isenção vale para pessoa física. Empresas seguem outras regras de tributação.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const faixas = [[180,22.5,'Até 180 dias'],[360,20,'181 a 360 dias'],[720,17.5,'361 a 720 dias'],[Infinity,15,'Acima de 720 dias']];
+const aliq = d => faixas.find(f => d <= f[0])[1]/100;
+function rend(v, cdi, pct, du){ const fd = Math.pow(1+cdi, 1/252) - 1; return v*(Math.pow(1 + fd*pct, du) - 1); }
+function empataCdb(v, cdi, du, alvo, a){ let lo=0, hi=5; for(let k=0;k<60;k++){ const m=(lo+hi)/2; (rend(v,cdi,m,du)*(1-a) < alvo) ? lo=m : hi=m; } return (lo+hi)/2; }
+function empataLci(v, cdi, du, alvo){ let lo=0, hi=5; for(let k=0;k<60;k++){ const m=(lo+hi)/2; (rend(v,cdi,m,du) < alvo) ? lo=m : hi=m; } return (lo+hi)/2; }
+function calcular(){
+  const v = T.val('valor'), dias = Math.max(30, Math.round(T.val('dias'))), cdi = T.val('cdi')/100;
+  const pC = T.val('pCdb')/100, pL = T.val('pLci')/100, du = Math.round(dias*252/365), a = aliq(dias);
+  const bruto = rend(v,cdi,pC,du), ir = bruto*a, liqC = bruto - ir, liqL = rend(v,cdi,pL,du);
+  const anual = x => (Math.pow(1 + x/v, 365/dias) - 1)*100;
+  const eqC = empataCdb(v,cdi,du,liqL,a)*100, eqL = empataLci(v,cdi,du,liqC)*100;
+  const dif = liqL - liqC;
+  if(!cdi || !v){ T.set('vBig','—'); T.set('vTxt','Informe valor e CDI.'); return; }
+  T.set('vRot', `Diferença em ${dias} dias`);
+  T.set('vBig', (Math.abs(dif) < 0.5 ? 'Empate' : T.brl(Math.abs(dif))));
+  T.set('vTxt', Math.abs(dif) < 0.5 ? 'As duas ofertas entregam praticamente o mesmo líquido.' :
+    (dif > 0 ? `a mais na LCI/LCA. O CDB paga ${T.pct(a*100,1)} de IR neste prazo e precisaria de ${T.pct(eqC,1)} do CDI para empatar.`
+             : `a mais no CDB. Mesmo com ${T.pct(a*100,1)} de IR, o percentual maior compensa a isenção da LCI/LCA neste prazo.`));
+  T.set('kCdb', T.brl(liqC)); T.set('kCdbS', `${T.pct(anual(liqC))} a.a. líquido · IR de ${T.brl(ir)}`);
+  T.set('kLci', T.brl(liqL)); T.set('kLciS', `${T.pct(anual(liqL))} a.a. líquido · isento`);
+  T.set('kEqCdb', T.pct(eqC,1)); T.set('kEqLci', T.pct(eqL,1));
+  $('tb').innerHTML = faixas.map(f => {
+    const ref = f[0] === Infinity ? Math.max(dias, 721) : f[0];
+    const duRef = Math.round(ref*252/365), alvo = rend(v,cdi,pL,duRef);
+    const eq = empataCdb(v,cdi,duRef,alvo,f[1]/100)*100;
+    return `<tr class="${f[1]/100 === a ? 'on' : ''}"><td>${f[2]}</td><td>${T.pct(f[1],1)}</td><td>${T.pct(eq,1)} do CDI</td></tr>`;
+  }).join('');
+}
+T.memoria('cdb-lci', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>

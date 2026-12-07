@@ -1,0 +1,22 @@
+name: Atualizar dados do Terminal
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"   # 18h30 em Brasília, dias úteis
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python terminal/dados/atualizar_mercado.py
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add terminal/dados/mercado.js terminal/dados/mercado.json
+          git diff --cached --quiet || (git commit -m "Terminal: atualiza Selic, CDI e IPCA" && git push)
