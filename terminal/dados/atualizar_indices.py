@@ -4,7 +4,7 @@ Séries do Banco Central (SGS): 433 IPCA, 188 INPC, 189 IGP-M, 4390 Selic acumul
 Busca em janelas de 10 anos (limite da API). Se uma série falhar, mantém a versão anterior dela.
 Uso: python terminal/dados/atualizar_indices.py
 """
-import json, sys, urllib.request
+import json, sys, time, urllib.request
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 
@@ -20,17 +20,31 @@ SERIES = {
 URL = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{}/dados?formato=json&dataInicial={}&dataFinal={}"
 
 
+def pedir(url, tentativas=4):
+    """A API do BCB às vezes responde 304 ou 5xx sem motivo; tenta de novo com cache desligado."""
+    for t in range(tentativas):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "terminal-fc/1.0", "Accept": "application/json",
+                                                       "Cache-Control": "no-cache", "Pragma": "no-cache"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except Exception:
+            if t == tentativas - 1:
+                raise
+            time.sleep(3 * (t + 1))
+
+
 def baixar(codigo):
     pontos = {}
     hoje = date.today()
     for ano in range(INICIO, hoje.year + 1, 10):
         fim = min(ano + 9, hoje.year)
         url = URL.format(codigo, f"01/01/{ano}", f"31/12/{fim}")
-        req = urllib.request.Request(url, headers={"User-Agent": "terminal-fc/1.0", "Accept": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            for d in json.load(r):
+        for d in pedir(url):
                 _, m, a = d["data"].split("/")
                 pontos[f"{a}-{m}"] = round(float(d["valor"].replace(",", ".")), 4)
+    # o mês corrente ainda não fechou (Selic e CDI acumulados no mês são parciais)
+    pontos.pop(f"{hoje.year}-{hoje.month:02d}", None)
     if not pontos:
         raise ValueError("série vazia")
     meses = sorted(pontos)
