@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora Cidadão: corrigir valores por IPCA, IGP-M e Selic | Terminal Fernando Cláudio</title>
+<meta name="description" content="Corrija um valor entre duas datas pelo IPCA, INPC, IGP-M, Selic ou CDI, com dados oficiais do Banco Central, e compare os índices no mesmo período.">
+<meta name="author" content="Fernando de Oliveira Cláudio">
+<link rel="canonical" href="https://www.fernandoclaudio.com.br/terminal/calculadora-cidadao.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Calculadora Cidadão: corrigir valores por IPCA, IGP-M e Selic | Terminal Fernando Cláudio">
+<meta property="og:description" content="Corrija um valor entre duas datas pelo IPCA, INPC, IGP-M, Selic ou CDI, com dados oficiais do Banco Central, e compare os índices no mesmo período.">
+<meta property="og:url" content="https://www.fernandoclaudio.com.br/terminal/calculadora-cidadao.html">
+<meta property="og:image" content="https://www.fernandoclaudio.com.br/assets/marca/favicon-512.png">
+<link rel="icon" href="../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/marca/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marca/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fc.css">
+<link rel="stylesheet" href="terminal.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html"><img src="../assets/marca/fernandodoc-horizontal-claro.svg" alt="fernandodoc · Fernando Cláudio" width="169" height="32"></a>
+    <nav aria-label="Áreas">
+      <a href="../educacao-executiva.html">Educação Executiva</a>
+      <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+      <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+      <a href="index.html" aria-current="page">Terminal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<nav class="migalha wrap" aria-label="Você está em"><a href="index.html">Terminal</a> / Calculadora Cidadão</nav>
+<section class="t-head"><div class="wrap">
+  <h1>Quanto vale hoje aquele dinheiro de antes?</h1>
+  <p>Corrija um valor entre duas datas pela inflação ou pelos juros. Útil para reajustar aluguel e contratos, comparar salários de épocas diferentes ou ver se um investimento venceu a inflação.</p>
+</div></section>
+<section class="calc"><div class="wrap">
+<form class="form" id="f" novalidate>
+  <fieldset><legend>Valor e período</legend>
+<div class="campo"><label for="valor">Valor na data inicial</label><div class="entrada"><span>R$</span><input id="valor" type="number" inputmode="decimal" step="any" value="1000" ></div></div>
+  <div class="campo"><label for="de">Mês inicial</label><div class="entrada"><input id="de" type="month" value="2020-01" min="1995-01"></div></div>
+  <div class="campo"><label for="ate">Mês final</label><div class="entrada"><input id="ate" type="month" value=""></div><span class="ajuda" id="ultimo"></span></div>
+  </fieldset>
+  <fieldset><legend>Índice</legend>
+  <div class="campo"><label for="ind">Corrigir por</label><div class="entrada"><select id="ind">
+    <option value="ipca">IPCA: inflação oficial</option>
+    <option value="inpc">INPC: inflação das famílias de menor renda</option>
+    <option value="igpm">IGP-M: usado em aluguéis antigos</option>
+    <option value="selic">Selic: juro básico</option>
+    <option value="cdi">CDI: referência da renda fixa</option>
+  </select></div></div>
+  </fieldset>
+  <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
+</form>
+<div class="laudo" aria-live="polite">
+  <div class="veredito">
+    <span class="rot" id="vRot">Valor corrigido</span>
+    <div class="big" id="vBig">—</div>
+    <p id="vTxt"></p>
+  </div>
+  <div class="painel">
+    <h2>Os cinco índices no mesmo período</h2>
+    <div class="scroll"><table class="tab">
+      <thead><tr><th>Índice</th><th>Variação</th><th>Fator</th><th>Valor corrigido</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+  <div class="painel">
+    <h2>Evolução do valor ao longo do período</h2>
+    <div class="legenda" id="leg"></div>
+    <div class="fig"><svg id="g" role="img" aria-label="Gráfico da evolução do valor corrigido por índice"></svg></div>
+  </div>
+  <p class="aviso-calc">Cálculo educacional com as variações mensais publicadas. Contratos podem ter regras próprias de data-base, defasagem e arredondamento: confira a cláusula de reajuste. Para fins oficiais, use a Calculadora do Cidadão do Banco Central.</p>
+</div>
+</div></section>
+<section class="metodo"><div class="wrap">
+  <div>
+    <h2>Como a conta é feita</h2>
+    <ul>
+      <li>Multiplica as variações mensais do índice de cada mês do período, incluindo o mês inicial e o final: <code>fator = (1 + v₁) × (1 + v₂) × … × (1 + vₙ)</code>.</li>
+      <li>Valor corrigido: <code>valor × fator</code>. Variação: <code>fator − 1</code>.</li>
+      <li>Selic e CDI usam a taxa acumulada em cada mês, sem desconto de imposto. Servem para comparar com o que a renda fixa pagou no período.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Fontes</h2>
+    <ul class="fonte" id="fontes">
+      <li>Banco Central do Brasil, Sistema Gerenciador de Séries Temporais (SGS): séries 433 (IPCA), 188 (INPC), 189 (IGP-M), 4390 (Selic; quando indisponível, composta a partir da Selic diária, série 11) e 4391 (CDI).</li>
+      <li>Atualizadas automaticamente todo dia útil. O último mês disponível aparece embaixo do campo de mês final.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="cta-faixa">
+  <div class="wrap">
+    <div>
+      <h2>Quer revisar esses números com quem não ganha comissão sobre produto?</h2>
+      <p>No diagnóstico de 30 minutos, olhamos o seu caso real: fluxo de caixa, impostos e objetivos. Remuneração fee-based, declarada antes de começar.</p>
+    </div>
+    <div class="acoes">
+      <a class="btn" href="https://calendly.com/soufernando/30min" target="_blank" rel="noopener">Reservar 30 minutos</a>
+      <a class="btn btn--linha" href="https://api.whatsapp.com/send/?phone=5516981180180&amp;text=Ol%C3%A1%2C+Fernando.+Vim+pelo+Terminal+do+site+e+quero+conversar.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="linha">
+      <span>Fernando de Oliveira Cláudio · Ribeirão Preto/SP</span>
+      <nav aria-label="Rodapé">
+        <a href="../index.html">Início</a>
+        <a href="index.html">Terminal</a>
+        <a href="../mercado-financeiro.html">Mercado Financeiro</a>
+        <a href="../planejamento-financeiro.html">Planejamento Financeiro</a>
+        <a href="../ebooks.html">E-books</a>
+        <a href="../artigos.html">Artigos</a>
+      </nav>
+    </div>
+    <p class="aviso">As ferramentas do Terminal têm caráter educacional e simulam cenários a partir das premissas que você informa. Não constituem recomendação de investimento, oferta de valores mobiliários nem promessa de rentabilidade. Rentabilidade passada não garante resultados futuros. Confira taxas, prazos, tributação e garantias de cada produto no documento da própria emissão. © 2026 Fernando Cláudio.</p>
+  </div>
+</footer>
+<script src="dados/indices.js"></script>
+<script src="dados/mercado.js"></script>
+<script src="terminal.js"></script>
+<script>
+{
+
+const $ = id => document.getElementById(id);
+const D = window.INDICES && window.INDICES.series;
+const ordem = ['ipca','inpc','igpm','selic','cdi'], cores = {ipca:'#1D6B5A', inpc:'#5FA58A', igpm:'#B08A2E', selic:'#2A2824', cdi:'#8C857C'};
+const mesNum = s => { const [a,m] = String(s).split('-').map(Number); return a*12 + (m-1); };
+const mesTxt = n => String(n % 12 + 1).padStart(2,'0') + '/' + Math.floor(n/12);
+function serie(k, a, b){ const s = D[k], i0 = mesNum(s.inicio), out = [];
+  for(let n=a; n<=b; n++){ const v = s.v[n - i0]; if(v == null) return null; out.push(v); } return out; }
+const ultimoComum = () => Math.min(...ordem.filter(k => D[k]).map(k => mesNum(D[k].inicio) + D[k].v.length - 1));
+function calcular(){
+  if(!D){ T.set('vBig','—'); T.set('vTxt','Os dados dos índices ainda não foram carregados.'); return; }
+  const ultIpca = mesNum(D.ipca.inicio) + D.ipca.v.length - 1;
+  T.set('ultimo', 'Último mês publicado: ' + ordem.filter(k => D[k]).map(k => D[k].nome + ' ' + mesTxt(mesNum(D[k].inicio) + D[k].v.length - 1)).join(' · '));
+  if(!$('ate').value) $('ate').value = `${Math.floor(ultIpca/12)}-${String(ultIpca%12+1).padStart(2,'0')}`;
+  const v = T.val('valor'), a = mesNum($('de').value), b = mesNum($('ate').value), k = $('ind').value;
+  if(!isFinite(a) || !isFinite(b) || b < a){ T.set('vBig','—'); T.set('vTxt','Escolha um mês final igual ou posterior ao inicial.'); return; }
+  const linhas = [], series = [];
+  ordem.forEach(x => { if(!D[x]) return; const s = serie(x, a, b);
+    if(!s){ linhas.push(`<tr><td>${D[x].nome}</td><td colspan="3">sem dado para todo o período</td></tr>`); return; }
+    let f = 1; const pts = []; s.forEach((p,i) => { f *= 1 + p/100; pts.push([a+i, v*f]); }); if(pts.length === 1) pts.unshift([a-1, v]);
+    linhas.push(`<tr class="${x===k?'on':''}"><td>${D[x].nome}</td><td>${T.pct((f-1)*100)}</td><td>${T.num(f,6)}</td><td>${T.brl(v*f,2)}</td></tr>`);
+    series.push({k:x, f, pts, cor: cores[x], w: x===k ? 3.5 : 1.8});
+  });
+  $('tb').innerHTML = linhas.join('');
+  const sel = series.find(s => s.k === k);
+  if(!sel){ T.set('vBig','—'); T.set('vTxt',`O ${D[k].nome} não tem dado para todo o período escolhido.`); return; }
+  const n = b - a + 1;
+  T.set('vRot', `Corrigido pelo ${D[k].nome}, de ${mesTxt(a)} a ${mesTxt(b)}`);
+  T.set('vBig', T.brl(v*sel.f, 2));
+  const ipca = series.find(s => s.k === 'ipca');
+  let txt = `Variação de ${T.pct((sel.f-1)*100)} em ${n} ${n === 1 ? 'mês' : 'meses'}.`;
+  if(ipca && k !== 'ipca' && k !== 'inpc') txt += ` No mesmo período o IPCA subiu ${T.pct((ipca.f-1)*100)}: ${sel.f >= ipca.f ? 'o ' + D[k].nome + ' ficou acima da inflação' : 'o ' + D[k].nome + ' ficou abaixo da inflação'}.`;
+  T.set('vTxt', txt);
+  $('leg').innerHTML = series.map(s => `<span><i style="background:${s.cor}"></i>${D[s.k].nome}</span>`).join('');
+  series.sort((x,y) => (x.k===k) - (y.k===k));
+  T.grafico($('g'), series.map(s => ({pts: s.pts, cor: s.cor, w: s.w})), {xfmt: m => mesTxt(Math.round(m)), yfmt: T.curto});
+}
+T.memoria('cidadao', $('f'), calcular);
+
+}
+</script>
+</body>
+</html>
