@@ -21,7 +21,6 @@ window.CARTAS = {
     { nome: "Bahia Asset", categoria: "brasil", foco: "Macro e ações", url: "https://www.bahiaasset.com.br/carta-do-gestor/", tipo: "cartas" },
     { nome: "Constellation", categoria: "brasil", foco: "Ações", url: "https://constellation.com.br/documentos-relevantes/", tipo: "cartas" },
     { nome: "Vinland Capital", categoria: "brasil", foco: "Multiestratégia", url: "https://www.vinlandcap.com/midia-e-imprensa", tipo: "cartas" },
-    { nome: "ARX Investimentos", categoria: "brasil", foco: "Multiestratégia", url: "https://www.arxinvestimentos.com.br/", tipo: "site" },
     { nome: "Alaska Asset", categoria: "brasil", foco: "Ações", url: "https://www.alaska-asset.com.br/cartas/", tipo: "cartas" },
     { nome: "Absolute", categoria: "brasil", foco: "Macro e crédito", url: "https://absoluteinvestimentos.com.br/fundos/", tipo: "cartas" },
     { nome: "Verde Asset", categoria: "brasil", foco: "Multimercado macro", url: "https://www.verdeasset.com.br/#/performance", tipo: "cartas" },
