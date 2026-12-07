@@ -60,6 +60,29 @@ def baixar(codigo):
     return meses[0], valores
 
 
+def selic_pela_diaria():
+    """Plano B para a Selic: compõe a taxa diária (SGS 11) mês a mês."""
+    hoje = date.today()
+    fatores = {}
+    for ano in range(INICIO, hoje.year + 1, 10):
+        fim = min(ano + 9, hoje.year)
+        for d in pedir(URL.format(11, f"01/01/{ano}", f"31/12/{fim}")):
+            _, m, a = d["data"].split("/")
+            k = f"{a}-{m}"
+            fatores[k] = fatores.get(k, 1.0) * (1 + float(d["valor"].replace(",", ".")) / 100)
+    fatores.pop(f"{hoje.year}-{hoje.month:02d}", None)
+    meses = sorted(fatores)
+    a, m = map(int, meses[0].split("-"))
+    v = []
+    while f"{a}-{m:02d}" <= meses[-1]:
+        f = fatores.get(f"{a}-{m:02d}")
+        v.append(round((f - 1) * 100, 4) if f else None)
+        m += 1
+        if m == 13:
+            a, m = a + 1, 1
+    return meses[0], v
+
+
 def main():
     js = PASTA / "indices.json"
     velho = json.loads(js.read_text(encoding="utf-8")) if js.exists() else {"series": {}}
@@ -68,7 +91,13 @@ def main():
     ok = 0
     for chave, (nome, cod, fonte) in SERIES.items():
         try:
-            inicio, v = baixar(cod)
+            try:
+                inicio, v = baixar(cod)
+            except Exception:
+                if chave != "selic":
+                    raise
+                print("aviso: SGS 4390 falhou; calculando pela Selic diária (SGS 11)", file=sys.stderr)
+                inicio, v = selic_pela_diaria()
             novo["series"][chave] = {"nome": nome, "sgs": cod, "fonte": fonte, "inicio": inicio, "v": v}
             ok += 1
         except Exception as e:
