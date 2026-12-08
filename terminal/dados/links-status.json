@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-07",
+ "verificado_em": "2026-12-08",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -353,10 +353,9 @@
    "final": "https://www.bloomberglinea.com.br/"
   },
   "https://www.infomoney.com.br/": {
-   "situacao": "bloqueado",
-   "http": null,
-   "final": "https://www.infomoney.com.br/",
-   "erro": "TimeoutError"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.infomoney.com.br/"
   },
   "https://www.moneytimes.com.br/": {
    "situacao": "ok",
@@ -374,8 +373,8 @@
    "final": "https://investnews.com.br/"
   },
   "https://br.investing.com/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://br.investing.com/"
   },
   "https://www.ft.com/": {
