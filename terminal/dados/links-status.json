@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-09",
+ "verificado_em": "2026-12-10",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -398,8 +398,8 @@
    "final": "https://www.economist.com/"
   },
   "https://www.marketwatch.com/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 401,
    "final": "https://www.marketwatch.com/"
   },
   "https://www.barrons.com/": {
