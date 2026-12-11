@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-10",
+ "verificado_em": "2026-12-11",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -117,8 +117,8 @@
    "final": "https://www.santanderassetmanagement.com.br/pessoa-fisica"
   },
   "https://www.btgpactual.com/asset-management/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://www.btgpactual.com/asset-management/"
   },
   "https://www.safra.com.br/safra-asset/": {
@@ -197,14 +197,14 @@
    "final": "https://sidra.ibge.gov.br/"
   },
   "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
+   "situacao": "bloqueado",
+   "http": 503,
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn-conteudos-relacionados"
+   "situacao": "bloqueado",
+   "http": 503,
+   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn"
   },
   "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal": {
    "situacao": "ok",
@@ -234,7 +234,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
+   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
