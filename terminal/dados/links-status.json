@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-11",
+ "verificado_em": "2026-12-12",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -197,14 +197,14 @@
    "final": "https://sidra.ibge.gov.br/"
   },
   "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
-   "situacao": "bloqueado",
-   "http": 503,
-   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
-   "situacao": "bloqueado",
-   "http": 503,
-   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn-conteudos-relacionados"
   },
   "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal": {
    "situacao": "ok",
@@ -363,8 +363,8 @@
    "final": "https://www.moneytimes.com.br/"
   },
   "https://www.cnnbrasil.com.br/money/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://www.cnnbrasil.com.br/money/"
   },
   "https://investnews.com.br/": {
