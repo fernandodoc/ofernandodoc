@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-12",
+ "verificado_em": "2026-12-15",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -127,9 +127,10 @@
    "final": "https://www.safra.com.br/safra-asset/"
   },
   "https://www.sicredi.com.br/site/asset/": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.sicredi.com.br/site/asset/"
+   "situacao": "bloqueado",
+   "http": null,
+   "final": "https://www.sicredi.com.br/site/asset/",
+   "erro": "TimeoutError"
   },
   "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary": {
    "situacao": "ok",
@@ -234,7 +235,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
+   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
@@ -363,8 +364,8 @@
    "final": "https://www.moneytimes.com.br/"
   },
   "https://www.cnnbrasil.com.br/money/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.cnnbrasil.com.br/money/"
   },
   "https://investnews.com.br/": {
@@ -373,8 +374,8 @@
    "final": "https://investnews.com.br/"
   },
   "https://br.investing.com/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://br.investing.com/"
   },
   "https://www.ft.com/": {
