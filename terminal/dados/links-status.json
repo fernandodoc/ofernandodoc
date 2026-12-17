@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-15",
+ "verificado_em": "2026-12-16",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -127,10 +127,9 @@
    "final": "https://www.safra.com.br/safra-asset/"
   },
   "https://www.sicredi.com.br/site/asset/": {
-   "situacao": "bloqueado",
-   "http": null,
-   "final": "https://www.sicredi.com.br/site/asset/",
-   "erro": "TimeoutError"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.sicredi.com.br/site/asset/"
   },
   "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/global-weekly-commentary": {
    "situacao": "ok",
@@ -235,7 +234,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
+   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
