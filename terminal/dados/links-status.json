@@ -238,7 +238,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
+   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
