@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-24",
+ "verificado_em": "2026-12-25",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -197,15 +197,15 @@
    "final": "https://sidra.ibge.gov.br/"
   },
   "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
+   "situacao": "bloqueado",
+   "http": null,
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd",
+   "erro": "TimeoutError"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
    "situacao": "bloqueado",
-   "http": null,
-   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn",
-   "erro": "TimeoutError"
+   "http": 503,
+   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn"
   },
   "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal": {
    "situacao": "ok",

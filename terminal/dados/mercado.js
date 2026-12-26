@@ -1,7 +1,7 @@
 /* Gerado por atualizar_mercado.py. */
 window.MERCADO = {
-  "atualizado_em": "2026-12-24",
-  "atualizado_em_texto": "24/12/2026",
+  "atualizado_em": "2026-12-25",
+  "atualizado_em_texto": "25/12/2026",
   "selic": {
     "valor": 13.75,
     "nome": "Selic meta",
