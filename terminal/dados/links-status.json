@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-25",
+ "verificado_em": "2026-12-29",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -122,9 +122,10 @@
    "final": "https://www.btgpactual.com/asset-management/"
   },
   "https://www.safra.com.br/safra-asset/": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.safra.com.br/safra-asset/"
+   "situacao": "bloqueado",
+   "http": null,
+   "final": "https://www.safra.com.br/safra-asset/",
+   "erro": "TimeoutError"
   },
   "https://www.sicredi.com.br/site/asset/": {
    "situacao": "ok",
@@ -197,15 +198,14 @@
    "final": "https://sidra.ibge.gov.br/"
   },
   "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
-   "situacao": "bloqueado",
-   "http": null,
-   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd",
-   "erro": "TimeoutError"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
-   "situacao": "bloqueado",
-   "http": 503,
-   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn"
+   "situacao": "ok",
+   "http": 200,
+   "final": "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn-conteudos-relacionados"
   },
   "https://www.gov.br/fazenda/pt-br/assuntos/prisma-fiscal": {
    "situacao": "ok",
@@ -235,7 +235,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
+   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
