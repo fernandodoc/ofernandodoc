@@ -1,7 +1,7 @@
 /* Gerado por atualizar_mercado.py. */
 window.MERCADO = {
-  "atualizado_em": "2026-12-29",
-  "atualizado_em_texto": "29/12/2026",
+  "atualizado_em": "2026-12-30",
+  "atualizado_em_texto": "30/12/2026",
   "selic": {
     "valor": 13.75,
     "nome": "Selic meta",
@@ -11,7 +11,7 @@ window.MERCADO = {
   "cdi": {
     "valor": 13.65,
     "nome": "CDI",
-    "data_ref": "28/12/2026",
+    "data_ref": "29/12/2026",
     "fonte": "Banco Central, SGS 4389"
   },
   "ipca": {

@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-29",
+ "verificado_em": "2026-12-30",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -200,7 +200,7 @@
   "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/10"
+   "final": "https://www.tesourotransparente.gov.br/publicacoes/relatorio-mensal-da-divida-rmd/2026/11"
   },
   "https://www.tesourotransparente.gov.br/temas/estatisticas-fiscais-e-planejamento/resultado-do-tesouro-nacional-rtn": {
    "situacao": "ok",
@@ -284,8 +284,8 @@
    "final": "https://www.fundamentus.com.br/"
   },
   "https://statusinvest.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://statusinvest.com.br/"
   },
   "https://investidor10.com.br/": {
@@ -294,8 +294,8 @@
    "final": "https://investidor10.com.br/"
   },
   "https://maisretorno.com/": {
-   "situacao": "ok",
-   "http": 202,
+   "situacao": "bloqueado",
+   "http": 429,
    "final": "https://maisretorno.com/"
   },
   "https://www.clubefii.com.br/": {
