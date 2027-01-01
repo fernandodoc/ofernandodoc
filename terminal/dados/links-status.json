@@ -1,10 +1,11 @@
 {
- "verificado_em": "2026-12-31",
+ "verificado_em": "2027-01-01",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
-   "situacao": "ok",
-   "http": 200,
-   "final": "https://www.kinea.com.br/blog/categoria/carta-do-gestor/"
+   "situacao": "bloqueado",
+   "http": null,
+   "final": "https://www.kinea.com.br/blog/categoria/carta-do-gestor/",
+   "erro": "TimeoutError"
   },
   "https://acionista.com.br/author/guepardo/": {
    "situacao": "bloqueado",
@@ -97,8 +98,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "bloqueado",
-   "http": 403,
+   "situacao": "ok",
+   "http": 200,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
