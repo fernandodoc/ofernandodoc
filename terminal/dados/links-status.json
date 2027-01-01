@@ -1,5 +1,5 @@
 {
- "verificado_em": "2026-12-30",
+ "verificado_em": "2026-12-31",
  "links": {
   "https://www.kinea.com.br/blog/categoria/carta-do-gestor/": {
    "situacao": "ok",
@@ -97,8 +97,8 @@
    "final": "https://www.bbasset.com.br/"
   },
   "https://www.itauassetmanagement.com.br/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://www.itauassetmanagement.com.br/"
   },
   "https://bradescoasset.com.br/": {
@@ -235,7 +235,7 @@
   "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm": {
    "situacao": "ok",
    "http": 200,
-   "final": "https://www.b3.com.br/pt_br/produtos-e-servicos/negociacao/renda-variavel/empresas-listadas.htm"
+   "final": "https://www.b3.com.br/pt_br/redirecionamento/erro/"
   },
   "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm": {
    "situacao": "ok",
@@ -284,8 +284,8 @@
    "final": "https://www.fundamentus.com.br/"
   },
   "https://statusinvest.com.br/": {
-   "situacao": "ok",
-   "http": 200,
+   "situacao": "bloqueado",
+   "http": 403,
    "final": "https://statusinvest.com.br/"
   },
   "https://investidor10.com.br/": {
@@ -294,8 +294,8 @@
    "final": "https://investidor10.com.br/"
   },
   "https://maisretorno.com/": {
-   "situacao": "bloqueado",
-   "http": 429,
+   "situacao": "ok",
+   "http": 202,
    "final": "https://maisretorno.com/"
   },
   "https://www.clubefii.com.br/": {
