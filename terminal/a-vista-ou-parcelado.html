@@ -48,7 +48,7 @@
   </fieldset>
   <fieldset><legend>Onde o dinheiro fica enquanto isso</legend>
 <div class="campo"><label for="cdi">CDI</label><div class="entrada"><input id="cdi" type="number" inputmode="decimal" step="any" value="" data-mercado="cdi"><span>% a.a.</span></div><span class="ajuda">Começa pelo CDI de referência do dia.</span></div><div class="campo"><label for="pct">Sua aplicação rende</label><div class="entrada"><input id="pct" type="number" inputmode="decimal" step="any" value="100" ><span>% do CDI</span></div><span class="ajuda">Use o que você tem de fato com liquidez diária: conta remunerada, Tesouro Selic, CDB.</span><div class="atalhos"><button type="button" data-alvo="pct" data-v="80">80%</button><button type="button" data-alvo="pct" data-v="100">100%</button><button type="button" data-alvo="pct" data-v="110">110%</button></div></div>
-  <div class="campo"><label for="trib">Imposto sobre o rendimento</label><div class="entrada"><select id="trib"><option value="1">Tabela regressiva (CDB, Tesouro)</option><option value="0">Isento</option></select></div></div>
+  <div class="campo"><label for="trib">Imposto sobre o rendimento</label><div class="entrada"><select id="trib"><option value="1">Tabela regressiva (CDB, Tesouro)</option><option value="5">5% (LCI/LCA a partir de 2027)</option><option value="0">Isento (poupança, LCI/LCA até 2026)</option></select></div><span class="ajuda">LCI e LCA emitidas e integralizadas até 31/12/2026 seguem isentas. Elas têm carência: só use se o resgate couber antes de cada parcela.</span></div>
   </fieldset>
   <div class="rodape"><span>Suas entradas ficam só neste navegador.</span><button type="button" data-reset>Restaurar</button></div>
 </form>
@@ -79,7 +79,8 @@
     <h2>Como a conta é feita</h2>
     <ul>
       <li>Cada parcela é descontada pelo rendimento líquido da sua aplicação até o vencimento: <code>valor ÷ (1 + rendimento × (1 − IR))</code>.</li>
-      <li>O IR segue a tabela regressiva pelo prazo de cada parcela: 22,5% até 180 dias, 20% até 360 dias (Lei nº 11.033/2004).</li>
+      <li>Em CDB e Tesouro, o IR segue a tabela regressiva pelo prazo de cada parcela: 22,5% até 180 dias, 20% até 360 dias (Lei nº 11.033/2004).</li>
+      <li>Em LCI e LCA emitidas a partir de 01/01/2027, o IR é de 5% para pessoa física em qualquer prazo. As emitidas e integralizadas até 31/12/2026 seguem isentas (<a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm" target="_blank" rel="noopener">Lei nº 15.588/2026</a>, arts. 36 e 38).</li>
       <li>Juro embutido: a taxa mensal que iguala as parcelas ao preço à vista. É o custo do “sem juros” que a loja não mostra.</li>
       <li>Desconto que empata: <code>1 − valor de hoje das parcelas ÷ preço cheio</code>.</li>
     </ul>
@@ -132,13 +133,13 @@ const $ = id => document.getElementById(id);
 const aliq = d => d <= 180 ? .225 : d <= 360 ? .20 : d <= 720 ? .175 : .15;
 function calcular(){
   const preco = T.val('preco'), desc = T.val('desc')/100, n = Math.max(1, Math.round(T.val('n'))), ato = $('ato').value === '1';
-  const cdi = T.val('cdi')/100, pct = T.val('pct')/100, trib = $('trib').value === '1';
+  const cdi = T.val('cdi')/100, pct = T.val('pct')/100, trib = $('trib').value;
   if(!preco){ T.set('vBig','—'); return; }
   const vista = preco*(1-desc), p = preco/n, fd = Math.pow(1+cdi,1/252) - 1;
   let vp = 0, rows = '';
   for(let k=1; k<=n; k++){
     const dias = (ato ? k-1 : k)*30, du = Math.round(dias*252/365);
-    const ganho = Math.pow(1 + fd*pct, du) - 1, a = (trib && dias > 0) ? aliq(dias) : 0;
+    const ganho = Math.pow(1 + fd*pct, du) - 1, a = dias === 0 ? 0 : trib === '1' ? aliq(dias) : T.val('trib')/100;
     const v = p/(1 + ganho*(1-a)); vp += v;
     rows += `<tr><td>${k}ª</td><td>${dias === 0 ? 'no ato' : dias + ' dias'}</td><td>${T.brl(p,2)}</td><td>${a ? T.pct(a*100,1) : '—'}</td><td>${T.brl(v,2)}</td></tr>`;
   }
