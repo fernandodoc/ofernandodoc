@@ -147,12 +147,16 @@ class Montagem:
         self.feitos = set()
 
     # ---------- utilidades ----------
+    def base(self, r):
+        """No site os endereços partem de /blog/, para abrir certo com ou sem a barra no fim."""
+        return r if self.previa else "/blog/"
+
     def para(self, r, caminho=""):
         """Link interno; na prévia aponta direto para o index.html."""
         return (r + caminho + ("index.html" if self.previa else "")) or "./"
 
     def site(self, r, caminho):
-        return f"{DOMINIO}/{caminho}" if self.previa else f"{r}../{caminho}"
+        return f"{DOMINIO}/{caminho}" if self.previa else f"/{caminho}"
 
     def capa(self, t, r, prioridade=False):
         espera = 'fetchpriority="high"' if prioridade else 'loading="lazy"'
@@ -208,7 +212,7 @@ class Montagem:
 </main>
 <footer class="pe">
   <div class="pe-sobre">
-    <img src="{r + 'marca/fernando.jpg' if self.previa else r + '../assets/fernando-sorrindo-avatar.jpg'}" alt="Fernando Cláudio" width="96" height="96" loading="lazy">
+    <img src="{r + 'marca/fernando.jpg' if self.previa else '/assets/fernando-sorrindo-avatar.jpg'}" alt="Fernando Cláudio" width="96" height="96" loading="lazy">
     <p>{e(self.cfg.get('sobre'))}</p>
   </div>
   <nav aria-label="Rodapé">
@@ -237,9 +241,9 @@ class Montagem:
 
     # ---------- páginas ----------
     def inicio(self):
-        ts, r, c = self.textos, "", []
+        ts, r, c = self.textos, self.base(""), []
         if not ts:
-            c.append(f'<section class="abre" data-ed="fe"><div class="abre-capa"><img src="azulejos/blog.svg" alt=""></div>'
+            c.append(f'<section class="abre" data-ed="fe"><div class="abre-capa"><img src="{r}azulejos/blog.svg" alt=""></div>'
                      f'<div class="abre-texto"><h1>{e(self.cfg.get("frase_vazio"))}</h1><p>{e(self.cfg["descricao"])}</p></div></section>')
         else:
             d = next((t for t in ts if t["destaque"]), ts[0])
@@ -271,7 +275,7 @@ class Montagem:
                     f'<span>{e(t["musica"].get("artista"))}</span></a></li>' for t in discos) + "</ol></div>"
             c.append(b + "</section>")
         c.append('<section class="faixa"><h2>Escolha por onde começar</h2><div class="portas">' + "".join(
-            f'<a class="porta" data-ed="{k}" href="{self.para(r, k + "/")}"><img src="azulejos/ed-{k}.svg" alt="" loading="lazy">'
+            f'<a class="porta" data-ed="{k}" href="{self.para(r, k + "/")}"><img src="{r}azulejos/ed-{k}.svg" alt="" loading="lazy">'
             f'<strong>{n}</strong><span>{desc}</span></a>' for k, (n, desc) in EDITORIAS.items()) + "</div></section>")
         dados = {"@context": "https://schema.org", "@type": "Blog", "name": self.cfg["nome"], "url": f"{DOMINIO}/blog/",
                  "description": self.cfg["descricao"], "author": {"@type": "Person", "name": "Fernando de Oliveira Cláudio"}}
@@ -282,7 +286,7 @@ class Montagem:
 
     def editoria(self, k):
         nome, desc = EDITORIAS[k]
-        ts, r = [t for t in self.textos if t["ed"] == k], "../"
+        ts, r = [t for t in self.textos if t["ed"] == k], self.base("../")
         corpo = ('<section class="faixa"><div class="grade">' + "".join(self.cartao(t, r, "h2") for t in ts) + "</div></section>" if ts else
                  f'<section class="faixa"><p class="vazio">Ainda não publiquei nada em {nome}. '
                  f'<a href="{self.para(r, "todos/")}">Veja os outros textos</a>.</p></section>')
@@ -290,7 +294,7 @@ class Montagem:
                     f'<header class="secao"><div><h1>{nome}</h1><p>{desc}</p></div><img src="{r}azulejos/ed-{k}.svg" alt=""></header>' + corpo, ed=k)
 
     def todos(self):
-        r, c, ano = "../", [], None
+        r, c, ano = self.base("../"), [], None
         for t in self.textos:
             if t["data"].year != ano:
                 c.append(("</ul>" if ano else "") + f'<h2>{t["data"].year}</h2><ul class="lista">')
@@ -304,7 +308,7 @@ class Montagem:
                     f'<p id="achados" role="status"></p><div id="resultado">{"".join(c)}</div></section>', ed="todos")
 
     def texto(self, t):
-        r, ed = "../", t["ed"]
+        r, ed = self.base("../"), t["ed"]
         url = f"{DOMINIO}/blog/{t['slug']}/"
         cartao_png = f"{DOMINIO}/blog/compartilhar/{t['slug']}.png"
         foto = DOMINIO + "/" + t["capa"].lstrip("/") if t["capa"].startswith(("/blog/", "blog/")) else ""
