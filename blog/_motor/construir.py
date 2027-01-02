@@ -2,14 +2,16 @@
 
 Uso:  python blog/_motor/construir.py                          (site)
       python blog/_motor/construir.py --exemplos PASTA          (prévia, fora do site)
-Roda sozinho no GitHub a cada texto salvo no painel (.github/workflows/blog.yml).
+Roda sozinho no GitHub a cada texto salvo em blog/_textos (.github/workflows/blog.yml).
 """
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import shutil
 import sys
+import unicodedata
 from email.utils import format_datetime
 from html import escape
 from pathlib import Path
@@ -28,7 +30,7 @@ RAIZ = BLOG.parent
 DOMINIO = "https://www.fernandoclaudio.com.br"
 FUSO = ZoneInfo("America/Sao_Paulo")
 ZAP = "5516981180180"
-MARCA = "<!-- página montada por blog/_motor/construir.py: edite o texto no painel, não aqui -->"
+MARCA = "<!-- página montada por blog/_motor/construir.py: edite o texto em blog/_textos, não aqui -->"
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 EDITORIAS = {
     "fe": ("Fé", "Deus, a Palavra e a caminhada de todo dia."),
@@ -42,8 +44,54 @@ md = MarkdownIt("commonmark", {"html": True, "typographer": True, "quotes": "“
     ["table", "strikethrough", "replacements", "smartquotes"])
 
 
+ERROS = []
+
+
 def aviso(msg):
-    print(f"::warning::{msg}")
+    print("::warning::" + str(msg).replace("\n", " "))
+
+
+def endereco(v):
+    """'Fé e Música.' vira 'fe-e-musica'."""
+    v = unicodedata.normalize("NFKD", str(v)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", v).strip("-")
+
+
+def ler_cabecalho(texto):
+    """Lê o cabeçalho; se alguém esqueceu as aspas (titulo: Fé: um começo), coloca e tenta de novo."""
+    try:
+        c = yaml.safe_load(texto)
+    except yaml.YAMLError:
+        linhas = []
+        for linha in texto.splitlines():
+            m = re.match(r"(\s*[^\s:#][^:]*:)[ \t]+(.+?)\s*$", linha)
+            if m and not (m[2][0] in "\"'" and len(m[2]) > 1 and m[2][-1] == m[2][0] and m[2][0] not in m[2][1:-1]):
+                linha = f"{m[1]} {json.dumps(m[2], ensure_ascii=False)}"
+            linhas.append(linha)
+        c = yaml.safe_load("\n".join(linhas))
+    if not isinstance(c, dict):
+        raise ValueError("o cabeçalho está vazio ou fora do modelo")
+
+    def campos(d):
+        return {endereco(k).replace("-", "_"): campos(v) if isinstance(v, dict) else v for k, v in d.items()}
+    return campos(c)
+
+
+def ler_data(v):
+    if isinstance(v, dt.datetime):
+        return v.date()
+    if isinstance(v, dt.date):
+        return v
+    v = str(v or "").strip()
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})$", v)
+    try:
+        return dt.date(int(m[3]), int(m[2]), int(m[1])) if m else dt.date.fromisoformat(v[:10])
+    except ValueError:
+        raise ValueError("falta a data, no formato 2027-01-31") from None
+
+
+def ligado(v):
+    return v is True or endereco(v) in ("sim", "true")
 
 
 def e(v):
@@ -93,35 +141,38 @@ def corpo_html(texto, r):
     return re.sub(r'src="/blog/', f'src="{r}', html)
 
 
+def ficha(v, campo):
+    """Aceita a ficha completa do livro ou da música, ou só o nome."""
+    return v if isinstance(v, dict) else {campo: v} if v else {}
+
+
 def ler_textos(pastas, hoje, com_futuros=False):
-    textos = []
-    for arq in sorted(a for p in pastas for a in p.glob("*.md")):
+    textos, usados = [], set()
+    for arq in sorted(a for p in pastas for a in p.iterdir() if a.is_file() and not a.name.startswith(".")):
         try:
             m = re.match(r"\s*---\r?\n(.*?)\r?\n---\s*?(?:\r?\n(.*))?$", arq.read_text("utf-8-sig"), re.S)
             if not m:
                 raise ValueError("falta o cabeçalho entre ---")
-            c = yaml.safe_load(m[1]) or {}
+            c = ler_cabecalho(m[1])
             corpo = (m[2] or "").strip() or str(c.get("corpo") or "").strip()
-            slug = arq.stem
-            if c.get("rascunho"):
+            slug = endereco(re.sub(r"\.(md|markdown|txt)$", "", arq.name, flags=re.I))
+            if ligado(c.get("rascunho")):
                 continue
             if slug in RESERVADOS:  # um texto chamado "Fé" não pode ocupar a página do assunto
                 slug += "-texto"
-            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
-                raise ValueError("nome de arquivo não serve como endereço")
+            if not slug:
+                raise ValueError("o nome do arquivo precisa ter letras ou números")
+            if slug in usados:
+                raise ValueError(f"já existe outro texto com o endereço {slug}")
             if not str(c.get("titulo") or "").strip():
                 raise ValueError("falta o título")
-            data = c.get("data")
-            data = dt.date.fromisoformat(data[:10]) if isinstance(data, str) else data
-            data = data.date() if isinstance(data, dt.datetime) else data
-            if not isinstance(data, dt.date):
-                raise ValueError("falta a data")
+            data = ler_data(c.get("data"))
             if data > hoje and not com_futuros:
                 print(f"Agendado para {data}: {slug}")
                 continue
-            ed = c.get("editoria")
+            ed = endereco(c.get("editoria") or "")
             if ed not in EDITORIAS:
-                aviso(f"{arq.name}: editoria '{ed}' não existe; publicado em Pensamentos")
+                aviso(f"{arq.name}: editoria '{c.get("editoria")}' não existe; publicado em Pensamentos")
                 ed = "pensamentos"
             limpo = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", md.render(re.sub(r"^https?://\S+$", "", corpo, flags=re.M)))).strip()
             resumo = str(c.get("resumo") or "").strip()
@@ -131,12 +182,14 @@ def ler_textos(pastas, hoje, com_futuros=False):
                 resumo = resumo if len(resumo) < 160 else resumo[:160].rsplit(" ", 1)[0] + "…"
             textos.append({
                 "slug": slug, "titulo": str(c["titulo"]).strip(), "data": data, "ed": ed, "resumo": resumo, "corpo": corpo,
-                "limpo": limpo, "minutos": max(1, round(len(limpo.split()) / 200)), "destaque": bool(c.get("destaque")),
+                "limpo": limpo, "minutos": max(1, round(len(limpo.split()) / 200)), "destaque": ligado(c.get("destaque")),
                 "capa": str(c.get("capa") or "").strip(), "capa_alt": str(c.get("capa_descricao") or "").strip(),
-                "livro": c.get("livro") or {}, "musica": c.get("musica") or {},
+                "livro": ficha(c.get("livro"), "titulo"), "musica": ficha(c.get("musica"), "nome"),
             })
+            usados.add(slug)
         except Exception as erro:  # um texto com problema não derruba os outros
-            aviso(f"{arq.name} ficou de fora: {erro}")
+            ERROS.append(f"{arq.name} ficou de fora: {erro}")
+            aviso(ERROS[-1])
     textos.sort(key=lambda t: (t["data"], t["slug"]), reverse=True)
     return textos
 
@@ -451,6 +504,9 @@ def main():
         textos = ler_textos([BLOG / "_textos"], hoje)
         Montagem(BLOG, textos, cfg, False).tudo()
     print(f"{len(textos)} texto(s) no ar.")
+    if os.environ.get("GITHUB_OUTPUT"):  # o workflow publica o resto e depois avisa por e-mail
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"erros={len(ERROS)}\n")
 
 
 if __name__ == "__main__":

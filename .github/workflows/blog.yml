@@ -27,14 +27,20 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r blog/_motor/requirements.txt
-      - run: python blog/_motor/construir.py
+      - id: montar
+        run: python blog/_motor/construir.py
       - name: Commit se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A blog
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Blog: atualiza as páginas"
           # se outro texto entrou no meio do caminho, encaixa e tenta de novo
           for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
+      - name: Avisar se algum texto ficou de fora
+        if: github.event_name == 'push' && steps.montar.outputs.erros != '0'
+        run: |
+          echo "Um texto não entrou no blog. Veja o aviso amarelo no resumo desta execução."
           exit 1
