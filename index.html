@@ -123,10 +123,13 @@
 
   /* sobre */
   .bloco{padding:72px 0}
-  .sobre{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
-  .sobre h2{font-size:clamp(30px,4vw,44px);margin-top:10px}
+  .sobre{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .sobre h2{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:14px 0 24px;text-wrap:balance}
   .sobre p{margin:0 0 16px}
-  .registro{border:1px solid var(--tinta);background:var(--papel);margin-top:28px}
+  .citacao{border-left:3px solid var(--jade);padding:4px 0 4px 18px;margin:24px 0}
+  .citacao blockquote{margin:0;text-wrap:balance;font-size:22px;font-style:italic;line-height:1.35}
+  .citacao cite{display:block;margin-top:8px;font-family:var(--mono);font-size:11.5px;font-style:normal;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-2)}
+  .registro{border:1px solid var(--tinta);background:var(--papel)}
   .registro h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;border-bottom:1px solid var(--tinta);font-weight:500}
   .registro dl{margin:0;display:grid;grid-template-columns:auto 1fr}
   .registro dt,.registro dd{margin:0;padding:10px 16px;border-bottom:1px solid var(--linha);font-size:15px}
@@ -305,24 +308,24 @@
     <div class="wrap sobre">
       <div>
         <span class="mono">Quem conduz</span>
-        <h2>Estratégia você aprende. Depois coloca em prática.</h2>
+        <h2>Estratégia você aprende. O&nbsp;método aparece na prática.</h2>
+        <div class="citacao">
+          <blockquote>“Meu compromisso é o mesmo de sempre: técnica, transparência e conteúdo aplicável no dia seguinte.”</blockquote>
+          <cite>Fernando · Educação Executiva · Mercado Financeiro</cite>
+        </div>
+      </div>
+      <div>
         <aside class="registro" aria-label="Ficha do instrutor">
           <h3>Ficha</h3>
           <dl>
             <dt>Nome</dt><dd>Fernando de Oliveira Cláudio</dd>
-            <dt>Comercial</dt><dd>Atua na área comercial desde 2000</dd>
             <dt>Formação</dt><dd>MBA em Gestão em Vendas — Fundace/USP · Relações Internacionais</dd>
-            <dt>Experiência</dt><dd>Vendas e Pós-venda, Liderança e Gestão de clientes desde 2000 · Mercado financeiro desde 2023</dd>
+            <dt>Docência</dt><dd>Professor-tutor por dois anos na primeira turma EAD do MBA Gestão Estratégica em Vendas, da Fundace</dd>
+            <dt>Experiência</dt><dd>Vendas e Pós-venda, Liderança e Gestão de clientes desde 2000 · Mercado financeiro</dd>
             <dt>Mercado</dt><dd>ANBIMA · CPA · C-PRO R · C-PRO I · ANCORD</dd>
             <dt>Base</dt><dd>Ribeirão Preto/SP · atendimento em todo o Brasil</dd>
           </dl>
         </aside>
-      </div>
-      <div>
-        <p>Comecei minha carreira em 2000, na Atento do Brasil. Lá descobri que me identifico com a área comercial e contato próximo com pessoas. Depois disso, acumulei experiência em vendas, pós-venda, liderança e gestão de clientes.</p>
-        <p>Sou bacharel em Relações Internacionais pelo Centro Universitário Moura Lacerda e tenho MBA em Gestão em Vendas pela Fundace/USP. Por dois anos, no período noturno, fui professor-tutor da primeira turma EAD do MBA Gestão Estratégica em Vendas, da Fundace.</p>
-        <p>Em 2023 migrei para o mercado financeiro e me certifiquei pela ANBIMA e pela ANCORD. Ali entendi uma coisa que pouca gente explica: a forma como um profissional é remunerado influencia a recomendação que ele faz. Quem conhece essa estrutura decide melhor.</p>
-        <p>Hoje junto as duas trajetórias, a comercial e a financeira, em três frentes: educação executiva, educação para o mercado financeiro e planejamento financeiro.</p>
       </div>
     </div>
   </section>
