@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /blog/painel/
 
 Sitemap: https://www.fernandoclaudio.com.br/sitemap.xml
+Sitemap: https://www.fernandoclaudio.com.br/blog/sitemap.xml
