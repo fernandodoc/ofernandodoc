@@ -1,0 +1,4 @@
+# Material do blog que não deve ser servido como página (rascunhos e o montador)
+blog/_textos
+blog/_config
+blog/_motor

@@ -1,0 +1,82 @@
+backend:
+  name: github
+  repo: fernandodoc/ofernandodoc
+  branch: main
+  commit_messages:
+    create: "Blog: novo texto {{slug}}"
+    update: "Blog: edita {{slug}}"
+    delete: "Blog: apaga {{slug}}"
+    uploadMedia: "Blog: foto {{path}}"
+    deleteMedia: "Blog: apaga foto {{path}}"
+site_url: https://www.fernandoclaudio.com.br/blog/
+media_folder: blog/imagens
+public_folder: /blog/imagens
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+slug:
+  encoding: ascii
+  clean_accents: true
+collections:
+  - name: textos
+    label: Textos
+    label_singular: Texto
+    folder: blog/_textos
+    create: true
+    slug: "{{titulo}}"
+    identifier_field: titulo
+    summary: "{{titulo}} ({{data}})"
+    sortable_fields: [data, titulo]
+    preview_path: "{{slug}}/"
+    editor: { preview: false }
+    fields:
+      - { name: titulo, label: Título, widget: string }
+      - { name: editoria, label: Assunto, widget: select, default: fe, options: [
+          { label: Fé, value: fe }, { label: Música, value: musica }, { label: Livros, value: livros },
+          { label: Cultura, value: cultura }, { label: Pensamentos, value: pensamentos } ] }
+      - { name: body, label: Texto, widget: markdown, hint: "Para tocar um vídeo ou uma música no meio do texto, cole o link do YouTube ou do Spotify sozinho numa linha." }
+      - { name: resumo, label: Resumo, widget: text, required: false, hint: "Uma ou duas frases para a capa e o WhatsApp. Em branco, o blog usa o começo do texto." }
+      - { name: data, label: Data, widget: datetime, format: YYYY-MM-DD, time_format: false, default: "{{now}}", hint: "Data no futuro agenda o texto: ele entra no ar às 6h10 daquele dia." }
+      - { name: rascunho, label: Rascunho, widget: boolean, default: false, required: false, hint: "Ligado, o texto fica salvo e não aparece no blog." }
+      - { name: destaque, label: Abrir a capa com este texto, widget: boolean, default: false, required: false }
+      - { name: capa, label: Foto de capa, widget: image, required: false, hint: "Sem foto, o blog monta um painel de azulejos exclusivo para o texto." }
+      - { name: capa_descricao, label: Descrição da foto, widget: string, required: false, hint: "Para quem usa leitor de tela." }
+      - name: livro
+        label: Livro indicado
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: titulo, label: Título do livro, widget: string, required: false }
+          - { name: autor, label: Autor, widget: string, required: false }
+          - { name: link, label: Link, widget: string, required: false }
+      - name: musica
+        label: Música indicada
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: nome, label: Nome da música ou do disco, widget: string, required: false }
+          - { name: artista, label: Quem canta, widget: string, required: false }
+          - { name: link, label: Link do Spotify ou do YouTube, widget: string, required: false }
+  - name: ajustes
+    label: Ajustes do blog
+    files:
+      - name: blog
+        label: Nome, versículo e apresentação
+        file: blog/_config/blog.yml
+        fields:
+          - { name: nome, label: Nome do blog, widget: string }
+          - { name: descricao, label: Descrição para o Google, widget: text }
+          - { name: frase_vazio, label: Frase enquanto não há textos, widget: string }
+          - name: versiculo
+            label: Versículo da capa
+            widget: object
+            hint: Em branco, a faixa do versículo não aparece.
+            fields:
+              - { name: texto, label: Versículo, widget: text, required: false }
+              - { name: referencia, label: Referência e tradução, widget: string, required: false }
+          - { name: sobre, label: Apresentação no rodapé, widget: text }

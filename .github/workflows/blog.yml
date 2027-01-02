@@ -1,0 +1,40 @@
+name: Publicar o blog
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/_textos/**"
+      - "blog/_config/**"
+      - "blog/_motor/**"
+      - "blog/imagens/**"
+      - "blog/estilo.css"
+      - "blog/blog.js"
+  schedule:
+    - cron: "10 9 * * *"   # 6h10 em Brasília: solta os textos agendados para o dia
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blog
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r blog/_motor/requirements.txt
+      - run: python blog/_motor/construir.py
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A blog
+          git diff --cached --quiet && exit 0
+          git commit -m "Blog: atualiza as páginas"
+          # se outro texto entrou no meio do caminho, encaixa e tenta de novo
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1
